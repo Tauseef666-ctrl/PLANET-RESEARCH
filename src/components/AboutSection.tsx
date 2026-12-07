@@ -1,81 +1,109 @@
 import { motion } from 'framer-motion'
-import { ExternalLink, Github, Globe, Telescope, Rocket, Database } from 'lucide-react'
+import { ExternalLink, Github } from 'lucide-react'
+import { MISSIONS } from '../data/missions'
+import { MOONS } from '../data/moons'
+
+const INCLUDED = [
+  {
+    label: 'A working orrery',
+    detail: 'The 3D scene uses real orbital periods, so the planets are where they should be.',
+  },
+  {
+    label: 'Guides, not just globes',
+    detail: 'Eight planets and twelve moons, each with the numbers and the story behind them.',
+  },
+  {
+    label: `${MISSIONS.length} missions`,
+    detail: 'Past, active, and upcoming spacecraft, with their current status and next milestone.',
+  },
+  {
+    label: 'A living catalogue',
+    detail: '6,476 confirmed exoplanets, 456 known moons, and the small bodies in between.',
+  },
+]
 
 export function AboutSection() {
   return (
-    <section className="relative z-10 max-w-4xl mx-auto px-4 py-16">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center">
-        <h2
-          className="text-3xl md:text-4xl font-bold tracking-wider mb-4"
-          style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
-        >
-          ABOUT <span style={{ color: '#00d4ff' }}>THE PROJECT</span>
-        </h2>
+    <section className="relative z-10 mx-auto max-w-5xl px-4 py-16">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 62% 44%, rgba(5, 5, 16, 0.93) 0%, rgba(5, 5, 16, 0.74) 48%, rgba(5, 5, 16, 0) 78%)',
+        }}
+      />
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="relative grid grid-cols-1 gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-14"
+      >
+        <div>
+          <h2
+            className="text-3xl font-semibold tracking-tight md:text-4xl"
+            style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
+          >
+            About the <span style={{ color: '#00d4ff' }}>project</span>
+          </h2>
 
-        <p className="text-sm text-gray-400 leading-relaxed max-w-2xl mx-auto mb-10">
-          An interactive 3D space research platform combining real NASA data with immersive visualization.
-          Explore the Solar System, discover exoplanets, track missions, and dive into the latest space research
-          — all in a cinematic, mission-control-inspired interface.
-        </p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a9b8c8]">
+            Planet Research is an independent field guide to the Solar System. It started as a 3D
+            orrery and grew into a place to read about the worlds, moons, and missions behind the view.
+          </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-          {[
-            { icon: Globe, label: '3D Solar System', desc: 'Interactive planets with orbits' },
-            { icon: Telescope, label: 'Exoplanet Database', desc: 'NASA Archive integration' },
-            { icon: Rocket, label: 'Mission Tracking', desc: 'Past, active & future' },
-            { icon: Database, label: 'Research Data', desc: 'GitHub-synced research' },
-          ].map((item, i) => {
-            const Icon = item.icon
-            return (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="rounded-xl p-4"
-                style={{
-                  background: 'rgba(13, 27, 42, 0.5)',
-                  border: '1px solid rgba(0, 212, 255, 0.08)',
-                }}
-              >
-                <Icon size={20} color="#00d4ff" className="mx-auto mb-2" />
-                <div className="text-xs font-semibold text-gray-300 mb-1">{item.label}</div>
-                <div className="text-[10px] text-gray-600">{item.desc}</div>
-              </motion.div>
-            )
-          })}
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8ea1b5]">
+            Everything here is curated by hand and checked against NASA, ESA, JAXA, and IAU
+            sources. Counts are snapshots, not a live feed — when a number changes, it gets updated
+            deliberately, with the date noted.
+          </p>
+
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8ea1b5]">
+            No dashboards that pretend to sync. No invented statistics. Just the Solar System,
+            as accurately as a small independent project can manage.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00d4ff]/10 px-4 py-2.5 text-[12px] font-medium text-[#c9f6ff] ring-1 ring-inset ring-[#00d4ff]/25 transition-colors hover:bg-[#00d4ff]/16 hover:text-white"
+            >
+              <Github size={14} />
+              View the source
+            </a>
+            <a
+              href="https://science.nasa.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[12px] text-[#a9b8c8] ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/[0.04] hover:text-white"
+            >
+              NASA Science
+              <ExternalLink size={11} className="opacity-60" />
+            </a>
+          </div>
         </div>
 
-        <div className="flex items-center justify-center gap-4">
-          <a
-            href="https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs tracking-wider transition-all hover:scale-105"
-            style={{
-              fontFamily: '"Space Grotesk", sans-serif',
-              background: 'rgba(0, 212, 255, 0.1)',
-              border: '1px solid rgba(0, 212, 255, 0.3)',
-              color: '#00d4ff',
-            }}
+        <div>
+          <h3
+            className="text-[12px] font-medium text-[#7e91a6]"
+            style={{ fontFamily: '"Space Grotesk", sans-serif' }}
           >
-            <Github size={14} /> View on GitHub
-          </a>
-          <a
-            href="https://www.nasa.gov/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs tracking-wider transition-all hover:scale-105"
-            style={{
-              fontFamily: '"Space Grotesk", sans-serif',
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              color: '#8899aa',
-            }}
-          >
-            <ExternalLink size={14} /> NASA
-          </a>
+            What you will find
+          </h3>
+          <dl className="mt-4 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+            {INCLUDED.map((item) => (
+              <div key={item.label} className="py-3.5">
+                <dt className="text-[13px] font-medium text-[#dceaf5]">{item.label}</dt>
+                <dd className="mt-1 text-[11.5px] leading-relaxed text-[#7e91a6]">{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[10.5px] leading-relaxed text-[#6f8499]">
+            Moon counts reflect {MOONS.length} featured moons and the totals confirmed by the IAU
+            and JPL as of December 2026.
+          </p>
         </div>
       </motion.div>
     </section>

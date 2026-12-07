@@ -15,6 +15,7 @@ const SHORTCUTS = [
 
 export function KeyboardShortcuts() {
   const [open, setOpen] = useState(false)
+  const [showHint, setShowHint] = useState(true)
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -28,17 +29,30 @@ export function KeyboardShortcuts() {
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
+  useEffect(() => {
+    const onScroll = () => setShowHint(window.scrollY < 500)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <>
-      {/* Hint bar */}
+      {/* Hint bar, only while the hero is in view */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 20 }}
+        animate={{ y: 0 }}
         transition={{ delay: 3.5 }}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40"
+        className="fixed bottom-6 left-1/2 z-40 hidden -translate-x-1/2 transition-opacity duration-300 md:block"
+        style={{
+          opacity: showHint ? 1 : 0,
+          pointerEvents: showHint ? 'auto' : 'none',
+        }}
+        aria-hidden={!showHint}
       >
         <button
           onClick={() => setOpen(true)}
+          tabIndex={showHint ? 0 : -1}
           className="flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] transition-all hover:scale-105"
           style={{
             background: 'rgba(13, 27, 42, 0.6)',

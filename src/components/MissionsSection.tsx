@@ -16,6 +16,8 @@ const AGENCY_COLORS: Record<string, string> = {
   'NASA/ESA/ASI': '#7b68ee',
   'NASA/ESA/CSA': '#6a5acd',
   ESA: '#ff6b4a',
+  'ESA/JAXA': '#8b7bff',
+  CNSA: '#ff4d6d',
   JAXA: '#ff8855',
   ISRO: '#ffaa44',
 }
@@ -25,13 +27,25 @@ const AGENCY_INITIALS: Record<string, string> = {
   'NASA/ESA/ASI': 'NEA',
   'NASA/ESA/CSA': 'NEC',
   ESA: 'EA',
+  'ESA/JAXA': 'EJ',
+  CNSA: 'CN',
   JAXA: 'JA',
   ISRO: 'IS',
+}
+
+const STATUS_LABELS: Record<string, string> = {
+  active: 'Active',
+  completed: 'Completed',
+  future: 'Upcoming',
 }
 
 type FilterType = 'all' | 'completed' | 'active' | 'future'
 
 function formatDate(dateStr: string): string {
+  if (/^\d{4}$/.test(dateStr)) return dateStr
+  if (/^\d{4}-\d{2}$/.test(dateStr)) {
+    return new Date(`${dateStr}-01T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+  }
   const date = new Date(dateStr)
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
@@ -63,6 +77,10 @@ export function MissionsSection() {
   const completed = filtered.filter((m) => m.status === 'completed')
   const future = filtered.filter((m) => m.status === 'future')
 
+  const activeCount = MISSIONS.filter((m) => m.status === 'active').length
+  const completedCount = MISSIONS.filter((m) => m.status === 'completed').length
+  const futureCount = MISSIONS.filter((m) => m.status === 'future').length
+
   const renderMission = (mission: typeof MISSIONS[0], idx: number, side: 'left' | 'right') => {
     const status = STATUS_COLORS[mission.status]
     const StatusIcon = status.icon
@@ -88,18 +106,18 @@ export function MissionsSection() {
             >
               {mission.name}
             </h3>
-            <p className="text-[11px] text-gray-500 mt-0.5">{mission.agency}</p>
+            <p className="mt-0.5 text-[11px] text-[#7e91a6]">{mission.agency}</p>
           </div>
           <span
             className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-full flex-shrink-0"
             style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.text }}
           >
             <StatusIcon size={10} />
-            {mission.status.toUpperCase()}
+            {STATUS_LABELS[mission.status]}
           </span>
         </div>
 
-        <div className="flex items-center gap-4 mb-3 text-[11px] text-gray-500">
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#8ea1b5]">
           <span className="flex items-center gap-1">
             <Target size={10} /> {mission.target}
           </span>
@@ -108,11 +126,11 @@ export function MissionsSection() {
           </span>
         </div>
 
-        <p className="text-xs text-gray-400 mb-3 leading-relaxed">{mission.objective}</p>
+        <p className="mb-3 text-xs leading-relaxed text-[#b6c4d2]">{mission.objective}</p>
 
         <div className="space-y-1">
           {mission.discoveries.slice(0, 2).map((d, i) => (
-            <div key={i} className="flex items-start gap-2 text-[11px] text-gray-500">
+            <div key={i} className="flex items-start gap-2 text-[11px] leading-relaxed text-[#8ea1b5]">
               <span style={{ color: ACCENT }}>›</span>
               {d}
             </div>
@@ -133,7 +151,7 @@ export function MissionsSection() {
     return (
       <div className="mb-10">
         <h3
-          className="text-[10px] tracking-[0.2em] uppercase mb-6 flex items-center gap-2"
+          className="mb-6 flex items-center gap-2 text-[12px] font-medium tracking-wide"
           style={{ fontFamily: '"Space Grotesk", sans-serif', color }}
         >
           {color === '#00ff64' && <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />}
@@ -217,12 +235,15 @@ export function MissionsSection() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2
-              className="text-3xl md:text-4xl font-bold tracking-wider mb-2"
+              className="mb-2 text-3xl font-semibold tracking-tight md:text-4xl"
               style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
             >
-              MISSION <span style={{ color: ACCENT }}>CONTROL</span>
+              Mission <span style={{ color: ACCENT }}>control</span>
             </h2>
-            <p className="text-sm text-gray-500">{MISSIONS.length} missions tracked · Past, Active & Future</p>
+            <p className="text-sm leading-relaxed text-[#8ea1b5]">
+              {MISSIONS.length} missions tracked: {activeCount} active, {completedCount} completed, {futureCount} upcoming.
+              Reviewed December 2026.
+            </p>
           </div>
         </div>
 
@@ -237,19 +258,26 @@ export function MissionsSection() {
               active: '#00ff64',
               future: '#ffb400',
             }
+            const labels: Record<FilterType, string> = {
+              all: 'All',
+              completed: 'Completed',
+              active: 'Active',
+              future: 'Upcoming',
+            }
             return (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className="px-3 py-1.5 rounded-lg text-[10px] tracking-wider uppercase transition-all"
+                aria-pressed={isActive}
+                className="rounded-lg px-3 py-1.5 text-[11px] transition-all"
                 style={{
                   background: isActive ? `${colors[f]}12` : 'rgba(255,255,255,0.02)',
                   border: `1px solid ${isActive ? `${colors[f]}30` : 'rgba(255,255,255,0.06)'}`,
-                  color: isActive ? colors[f] : '#556677',
+                  color: isActive ? colors[f] : '#7e91a6',
                   fontFamily: '"Space Grotesk", sans-serif',
                 }}
               >
-                {f}
+                {labels[f]}
               </button>
             )
           })}
@@ -265,13 +293,13 @@ export function MissionsSection() {
             transition={{ duration: 0.2 }}
           >
             {filter === 'all' || filter === 'active'
-              ? renderTimelineSection('ACTIVE MISSIONS', active, '#00ff64', Rocket)
+              ? renderTimelineSection('Active missions', active, '#00ff64', Rocket)
               : null}
             {filter === 'all' || filter === 'completed'
-              ? renderTimelineSection('COMPLETED MISSIONS', completed, '#00d4ff', CheckCircle)
+              ? renderTimelineSection('Completed missions', completed, '#00d4ff', CheckCircle)
               : null}
             {filter === 'all' || filter === 'future'
-              ? renderTimelineSection('FUTURE MISSIONS', future, '#ffb400', Clock)
+              ? renderTimelineSection('Upcoming missions', future, '#ffb400', Clock)
               : null}
           </motion.div>
         </AnimatePresence>

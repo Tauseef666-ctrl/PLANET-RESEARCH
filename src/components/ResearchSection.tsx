@@ -1,295 +1,176 @@
-import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Database, ExternalLink, Clock, GitBranch, BarChart3, FileText, Beaker, Telescope } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Satellite,
+  CircleDot,
+  Globe2,
+  Rocket,
+  Globe,
+  Moon,
+} from 'lucide-react'
 
 const ACCENT = '#00d4ff'
 
-const RESEARCH_CARDS = [
+type ResearchCard = {
+  title: string
+  date: string
+  source: string
+  category: string
+  description: string
+  link: string
+  icon: typeof Satellite
+  featured?: boolean
+}
+
+const RESEARCH_CARDS: ResearchCard[] = [
   {
-    title: 'TRAPPIST-1 System Atmospheric Analysis',
-    date: '2026-03-15',
-    source: 'NASA JWST',
-    category: 'Exoplanet Atmospheres',
-    status: 'published',
-    description: 'Detailed spectroscopic analysis of TRAPPIST-1e, f, and g atmospheres using JWST NIRSpec.',
-    link: 'https://exoplanets.nasa.gov/trappist1/',
+    title: 'Europa Clipper swings past Earth on its way to Jupiter',
+    date: '3 December 2026',
+    source: 'NASA',
+    category: 'Jupiter system',
+    description:
+      'The spacecraft passed 3,228 km above Earth, using the flyby to calibrate its instruments before arriving at Europa in 2030.',
+    link: 'https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/',
+    icon: Satellite,
+    featured: true,
   },
   {
-    title: 'Near-Earth Object Trajectory Updates',
-    date: '2026-02-28',
-    source: 'ESA NEOCC',
-    category: 'Planetary Defense',
-    status: 'synced',
-    description: 'Updated orbital solutions for 2,400+ near-Earth objects with refined Yarkovsky effect models.',
-    link: 'https://cneos.jpl.nasa.gov/',
+    title: 'Hera finds the crater DART left behind',
+    date: '25 November 2026',
+    source: 'ESA',
+    category: 'Planetary defence',
+    description:
+      'Dimorphos is flattened on one side, tumbling, and surrounded by hundreds of boulders — the first close look at a deflected asteroid.',
+    link: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact',
+    icon: CircleDot,
   },
   {
-    title: 'Mars Perseverance Sample Return Planning',
-    date: '2026-01-20',
-    source: 'NASA JPL',
-    category: 'Mars Exploration',
-    status: 'published',
-    description: 'Mission architecture for Mars Sample Return campaign using Perseverance cached samples.',
-    link: 'https://science.nasa.gov/mission/mars-sample-return/',
+    title: 'A super-Earth 25 light-years away',
+    date: '30 June 2026',
+    source: 'UC Irvine',
+    category: 'Exoplanets',
+    description:
+      'GJ 3378b is about twice Earth’s size and sits in its star’s habitable zone, close enough for future atmosphere studies.',
+    link: 'https://news.uci.edu/2026/06/30/uc-irvine-astronomers-discover-a-new-earth-like-exoplanet/',
+    icon: Globe2,
   },
   {
-    title: 'Juno Extended Mission: Jupiter Deep Interior',
-    date: '2025-12-10',
-    source: 'NASA JPL',
-    category: 'Gas Giant Science',
-    status: 'synced',
-    description: 'New gravity field measurements revealing Jupiter\'s deep interior structure and composition.',
-    link: 'https://science.nasa.gov/mission/juno/',
+    title: 'Voyager 1 reaches one light-day',
+    date: '18 November 2026',
+    source: 'NASA / JPL',
+    category: 'Interstellar space',
+    description:
+      'The first human-made object to be a full day of light travel from Earth: 25.9 billion kilometres out, and still transmitting.',
+    link: 'https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/',
+    icon: Rocket,
   },
   {
-    title: 'Europa Subsurface Ocean Modeling',
-    date: '2025-11-05',
-    source: 'ESA icyMoons',
-    category: 'Astrobiology',
-    status: 'published',
-    description: 'Hydrothermal vent simulation models for Europa\'s subsurface ocean habitability assessment.',
-    link: 'https://science.nasa.gov/mission/europa-clipper/',
+    title: 'Mercury, meet your new orbiters',
+    date: '21 November 2026',
+    source: 'ESA / JAXA',
+    category: 'Mercury',
+    description:
+      'BepiColombo entered orbit after eight years of flybys. Its two spacecraft separate in December and begin science in April 2027.',
+    link: 'https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge',
+    icon: Globe,
   },
   {
-    title: 'Asteroid Mining Resource Assessment',
-    date: '2025-10-18',
-    source: 'Research Repository',
-    category: 'Resource Analysis',
-    status: 'synced',
-    description: 'Comprehensive survey of asteroid compositions and potential mining targets in the main belt.',
-    link: 'https://science.nasa.gov/asteroids/',
+    title: 'Neptune’s moons are debris from an older system',
+    date: '29 July 2026',
+    source: 'Caltech / JWST',
+    category: 'Ice giants',
+    description:
+      'Webb spectra of Larissa, Galatea and Proteus suggest Neptune’s original moons were shattered when Triton was captured, and today’s moons re-formed from the wreckage.',
+    link: 'https://www.caltech.edu/about/news/neptunes-inner-moons-may-be-shattered-remains-of-ancient-icy-worlds',
+    icon: Moon,
   },
 ]
-
-const RESEARCH_STATS = [
-  { label: 'Papers Tracked', value: 2847 },
-  { label: 'Data Sources', value: 14 },
-  { label: 'Active Projects', value: 38 },
-  { label: 'Contributors', value: 126 },
-]
-
-function AnimatedCounter({ target, duration = 2000 }: { target: number; duration?: number }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLSpanElement>(null)
-  const [started, setStarted] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true)
-        }
-      },
-      { threshold: 0.3 }
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [started])
-
-  useEffect(() => {
-    if (!started) return
-    const startTime = Date.now()
-    const tick = () => {
-      const elapsed = Date.now() - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.round(eased * target))
-      if (progress < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-  }, [started, target, duration])
-
-  return (
-    <span ref={ref} style={{ fontFamily: '"JetBrains Mono", monospace' }}>
-      {count.toLocaleString()}
-    </span>
-  )
-}
-
-const STATUS_CONFIG: Record<string, { color: string; bg: string; border: string }> = {
-  published: { color: '#00ff64', bg: 'rgba(0, 255, 100, 0.08)', border: 'rgba(0, 255, 100, 0.2)' },
-  synced: { color: ACCENT, bg: 'rgba(0, 212, 255, 0.08)', border: 'rgba(0, 212, 255, 0.2)' },
-  draft: { color: '#ffb400', bg: 'rgba(255, 180, 0, 0.08)', border: 'rgba(255, 180, 0, 0.2)' },
-}
-
-const CATEGORY_ICONS: Record<string, typeof FileText> = {
-  'Exoplanet Atmospheres': Telescope,
-  'Planetary Defense': Beaker,
-  'Mars Exploration': Database,
-  'Gas Giant Science': BarChart3,
-  'Astrobiology': Beaker,
-  'Resource Analysis': FileText,
-}
 
 export function ResearchSection() {
   return (
-    <section className="relative z-10 max-w-7xl mx-auto px-4 py-16">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
+    <section className="relative z-10 mx-auto max-w-7xl px-4 py-16">
+      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
             <h2
-              className="text-3xl md:text-4xl font-bold tracking-wider"
+              className="text-3xl font-semibold tracking-tight md:text-4xl"
               style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
             >
-              LATEST <span style={{ color: ACCENT }}>RESEARCH</span>
+              Recent <span style={{ color: ACCENT }}>research</span>
             </h2>
-            <p className="text-sm text-gray-500 mt-2">Aggregated space research and publications</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#8ea1b5]">
+              What changed this year, in plain language. Every entry links to the agency or team that published it.
+            </p>
           </div>
           <a
-            href="https://github.com"
+            href="https://science.nasa.gov/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs tracking-wider transition-all hover:scale-[1.02]"
-            style={{
-              background: 'rgba(13, 27, 42, 0.5)',
-              border: '1px solid rgba(0, 212, 255, 0.1)',
-              color: '#8899aa',
-              fontFamily: '"Space Grotesk", sans-serif',
-            }}
+            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] text-[#8ea1b5] ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/[0.04] hover:text-white"
           >
-            <GitBranch size={14} />
-            RESEARCH REPO
-            <ExternalLink size={10} />
+            NASA science
+            <ArrowUpRight size={12} />
           </a>
         </div>
 
-        {/* Sync status card */}
-        <div
-          className="rounded-xl p-4 mb-8 flex items-center justify-between"
-          style={{
-            background: 'rgba(0, 255, 100, 0.04)',
-            border: '1px solid rgba(0, 255, 100, 0.12)',
-          }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-              <div className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-green-400 animate-ping opacity-50" />
-            </div>
-            <div>
-              <div className="text-xs text-green-400 font-semibold" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
-                SYNCED
-              </div>
-              <div className="text-[10px] text-gray-600">All data sources up to date</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 text-[10px] text-gray-600">
-            <Clock size={10} />
-            Last update: {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
-          </div>
-        </div>
-
-        {/* Research stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          {RESEARCH_STATS.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="rounded-xl p-4 text-center"
-              style={{
-                background: 'rgba(13, 27, 42, 0.5)',
-                border: '1px solid rgba(0, 212, 255, 0.08)',
-              }}
-            >
-              <div className="text-2xl font-bold mb-1" style={{ color: ACCENT }}>
-                <AnimatedCounter target={stat.value} />
-              </div>
-              <div className="text-[10px] text-gray-600 uppercase tracking-wider">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Research cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {RESEARCH_CARDS.map((card, i) => {
-            const status = STATUS_CONFIG[card.status] || STATUS_CONFIG.draft
-            const CategoryIcon = CATEGORY_ICONS[card.category] || FileText
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {RESEARCH_CARDS.map((card, index) => {
+            const Icon = card.icon
             return (
-              <motion.div
+              <motion.a
                 key={card.title}
-                initial={{ opacity: 0, y: 20 }}
+                href={card.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="rounded-xl p-5 transition-all group cursor-pointer"
-                style={{
-                  background: 'rgba(13, 27, 42, 0.5)',
-                  border: '1px solid rgba(0, 212, 255, 0.08)',
-                  boxShadow: 'none',
-                }}
-                onMouseEnter={(e) => {
-                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 30px ${status.color}15, 0 0 1px ${status.color}30`
-                  ;(e.currentTarget as HTMLDivElement).style.borderColor = `${status.color}30`
-                }}
-                onMouseLeave={(e) => {
-                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = 'none'
-                  ;(e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(0, 212, 255, 0.08)'
-                }}
+                transition={{ delay: index * 0.05, duration: 0.45 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.97] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d4ff]/25 hover:bg-[#0e1b2e]/[0.99] md:p-6"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ background: `${status.color}10`, border: `1px solid ${status.color}20` }}
-                  >
-                    <CategoryIcon size={14} color={status.color} />
+                {card.featured && (
+                  <div aria-hidden className="pointer-events-none absolute -right-14 -top-16 h-52 w-52">
+                    <div className="absolute inset-0 rounded-full border border-[#00d4ff]/10" />
+                    <div className="absolute inset-8 rounded-full border border-[#00d4ff]/10" />
+                    <div className="absolute inset-16 rounded-full border border-[#00d4ff]/15" />
                   </div>
-                  <span
-                    className="text-[9px] px-2 py-1 rounded-full font-semibold uppercase tracking-wider"
-                    style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.color }}
-                  >
-                    {card.status}
-                  </span>
+                )}
+
+                <div className="mb-4 flex items-center gap-2 text-[11px] text-[#7e91a6]">
+                  <Icon size={13} strokeWidth={1.8} className="text-[#00d4ff]/80" />
+                  <span>{card.category}</span>
+                  <span aria-hidden className="h-1 w-1 rounded-full bg-[#3f5b70]" />
+                  <span>{card.source}</span>
                 </div>
 
                 <h3
-                  className="text-sm font-semibold mb-2 leading-snug"
-                  style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e0e8f0' }}
+                  className={`max-w-[30ch] font-medium leading-snug text-[#e8f0f8] transition-colors group-hover:text-white ${
+                    card.featured ? 'text-xl md:text-2xl' : 'text-[15px] md:text-base'
+                  }`}
+                  style={{ fontFamily: '"Space Grotesk", sans-serif' }}
                 >
                   {card.title}
                 </h3>
 
-                <p className="text-[11px] text-gray-500 leading-relaxed mb-3 line-clamp-2">{card.description}</p>
+                <p className={`mt-2.5 max-w-[52ch] text-[12px] leading-relaxed text-[#8ea1b5] ${card.featured ? 'md:text-[13px]' : ''}`}>
+                  {card.description}
+                </p>
 
-                <div className="flex items-center justify-between text-[10px] text-gray-600 mb-3">
-                  <span>{card.source}</span>
+                <div className="mt-auto flex items-center justify-between gap-4 pt-5 text-[10.5px] text-[#6f8499]">
                   <span>{card.date}</span>
+                  <span className="flex items-center gap-1.5 text-[#a9b8c8] transition-colors group-hover:text-[#00d4ff]">
+                    Read the story
+                    <ArrowUpRight size={12} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-
-                <div
-                  className="text-[9px] tracking-widest uppercase px-2 py-1 rounded-md inline-block mb-3"
-                  style={{
-                    background: 'rgba(0, 212, 255, 0.05)',
-                    color: '#557799',
-                    border: '1px solid rgba(0, 212, 255, 0.1)',
-                    fontFamily: '"Space Grotesk", sans-serif',
-                  }}
-                >
-                  {card.category}
-                </div>
-
-                <button
-                  onClick={() => {
-                    if (card.link) window.open(card.link, '_blank', 'noopener,noreferrer')
-                  }}
-                  className="w-full py-2 rounded-lg text-[10px] tracking-wider font-semibold transition-all group-hover:scale-[1.01]"
-                  style={{
-                    background: `${status.color}08`,
-                    border: `1px solid ${status.color}15`,
-                    color: status.color,
-                    fontFamily: '"Space Grotesk", sans-serif',
-                  }}
-                >
-                  EXPLORE RESEARCH
-                </button>
-              </motion.div>
+              </motion.a>
             )
           })}
         </div>
+
+        <p className="mt-5 text-[11px] leading-relaxed text-[#6f8499]">
+          Hand-picked from primary sources and reviewed in December 2026. Nothing on this page updates automatically.
+        </p>
       </motion.div>
     </section>
   )

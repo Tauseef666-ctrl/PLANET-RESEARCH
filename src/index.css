@@ -24,7 +24,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   background: var(--color-space-black);
   color: #e0e0e0;
   overflow-x: hidden;
@@ -136,7 +136,36 @@ body {
 }
 
 input, select, textarea {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+input, textarea {
+  caret-color: #00d4ff;
+}
+
+::selection {
+  background: rgba(0, 212, 255, 0.28);
+  color: #f2fbff;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgba(0, 212, 255, 0.75);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 canvas {

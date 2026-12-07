@@ -1,28 +1,35 @@
 import { motion } from 'framer-motion'
 import { Github, ExternalLink } from 'lucide-react'
+import { PlanetLogo } from './PlanetLogo'
 
-const EXPLORE_LINKS: { label: string; sectionId: string; color: string }[] = [
-  { label: 'Solar System', sectionId: 'solar-system', color: '#ff8800' },
-  { label: 'Planets', sectionId: 'solar-system', color: '#4a90d9' },
-  { label: 'Exoplanets', sectionId: 'exoplanets', color: '#00ff64' },
-  { label: 'Asteroids', sectionId: 'asteroids', color: '#ff6b35' },
-  { label: 'Moons', sectionId: 'moons', color: '#c8c8c8' },
+const EXPLORE_LINKS: { label: string; sectionId: string }[] = [
+  { label: 'Solar System', sectionId: 'solar-system' },
+  { label: 'Moons', sectionId: 'moons' },
+  { label: 'Exoplanets', sectionId: 'exoplanets' },
+  { label: 'Asteroids', sectionId: 'asteroids' },
 ]
 
-const RESEARCH_LINKS: { label: string; sectionId: string; color: string }[] = [
-  { label: 'Missions', sectionId: 'missions', color: '#ff4444' },
-  { label: 'Data Hub', sectionId: 'data-hub', color: '#ffb400' },
-  { label: 'Planet Explorer', sectionId: 'planet-explorer', color: '#00d4ff' },
-  { label: 'Research Hub', sectionId: 'research', color: '#6b3fa0' },
+const SCIENCE_LINKS: { label: string; sectionId: string }[] = [
+  { label: 'Missions', sectionId: 'missions' },
+  { label: 'Research', sectionId: 'research' },
+  { label: 'Data hub', sectionId: 'data-hub' },
+  { label: 'Planet explorer', sectionId: 'planet-explorer' },
+  { label: 'About the project', sectionId: 'about' },
+]
+
+const SOURCES = [
+  { label: 'NASA Science', href: 'https://science.nasa.gov/' },
+  { label: 'NASA Exoplanet Archive', href: 'https://exoplanetarchive.ipac.caltech.edu/' },
+  { label: 'JPL Solar System Dynamics', href: 'https://ssd.jpl.nasa.gov/' },
+  { label: 'IAU Minor Planet Center', href: 'https://minorplanetcenter.net/' },
 ]
 
 export function Footer() {
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId)
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 100
-      window.scrollTo({ top: y, behavior: 'smooth' })
-    }
+    if (!el) return
+    const y = el.getBoundingClientRect().top + window.scrollY - 96
+    window.scrollTo({ top: y, behavior: 'smooth' })
   }
 
   return (
@@ -30,59 +37,50 @@ export function Footer() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
-      className="relative z-10 mt-20 py-12 px-6"
+      className="relative z-10 mt-20 px-6 py-12"
       style={{
         borderTop: '1px solid rgba(0, 212, 255, 0.08)',
-        background: 'rgba(5, 5, 16, 0.5)',
+        background: 'rgba(5, 5, 16, 0.55)',
       }}
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-          {/* Project */}
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.25fr]">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div
-                className="w-6 h-6 rounded-full"
-                style={{
-                  background: 'radial-gradient(circle, #ff8800, #ff6600)',
-                  boxShadow: '0 0 10px rgba(255, 136, 0, 0.3)',
-                }}
-              />
+            <div className="flex items-center gap-2.5">
+              <PlanetLogo size={30} />
               <span
-                className="text-xs font-bold tracking-[0.15em]"
-                style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#aabbcc' }}
+                className="text-[12px] font-semibold tracking-[0.15em]"
+                style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#dceaf5' }}
               >
-                SPACE RESEARCH
+                PLANET <span style={{ color: '#00d4ff' }}>RESEARCH</span>
               </span>
             </div>
-            <p className="text-xs text-gray-600 leading-relaxed">
-              Interactive 3D Space Research Platform — exploring the Solar System, exoplanets, asteroids, and NASA research data.
+            <p className="mt-3 max-w-xs text-[12px] leading-relaxed text-[#8ea1b5]">
+              An independent field guide to the Solar System, its moons, and the spacecraft we have sent to meet them.
+            </p>
+            <p className="mt-3 max-w-xs text-[11px] leading-relaxed text-[#6f8499]">
+              Built with React, Three.js, and a lot of reading. No invented numbers.
             </p>
           </div>
 
-          {/* Explore */}
           <div>
-            <h4
-              className="text-[10px] tracking-[0.2em] uppercase mb-4"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#00d4ff' }}
+            <h2
+              className="mb-3 text-[10px] font-medium uppercase tracking-[0.18em]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#7e91a6' }}
             >
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={`#${item.sectionId}`}
-                    onClick={(e) => {
-                      e.preventDefault()
+                    onClick={(event) => {
+                      event.preventDefault()
                       scrollToSection(item.sectionId)
                     }}
-                    className="flex items-center gap-2 text-xs text-gray-600 hover:text-gray-400 cursor-pointer transition-colors group"
+                    className="text-[12px] text-[#8ea1b5] transition-colors hover:text-[#dceaf5]"
                   >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full transition-all group-hover:scale-150"
-                      style={{ background: item.color, boxShadow: `0 0 4px ${item.color}44` }}
-                    />
                     {item.label}
                   </a>
                 </li>
@@ -90,29 +88,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Research */}
           <div>
-            <h4
-              className="text-[10px] tracking-[0.2em] uppercase mb-4"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#00d4ff' }}
+            <h2
+              className="mb-3 text-[10px] font-medium uppercase tracking-[0.18em]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#7e91a6' }}
             >
-              Research
-            </h4>
+              Science
+            </h2>
             <ul className="space-y-2">
-              {RESEARCH_LINKS.map((item) => (
+              {SCIENCE_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={`#${item.sectionId}`}
-                    onClick={(e) => {
-                      e.preventDefault()
+                    onClick={(event) => {
+                      event.preventDefault()
                       scrollToSection(item.sectionId)
                     }}
-                    className="flex items-center gap-2 text-xs text-gray-600 hover:text-gray-400 cursor-pointer transition-colors group"
+                    className="text-[12px] text-[#8ea1b5] transition-colors hover:text-[#dceaf5]"
                   >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full transition-all group-hover:scale-150"
-                      style={{ background: item.color, boxShadow: `0 0 4px ${item.color}44` }}
-                    />
                     {item.label}
                   </a>
                 </li>
@@ -120,72 +113,62 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Data Sources */}
           <div>
-            <h4
-              className="text-[10px] tracking-[0.2em] uppercase mb-4"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#00d4ff' }}
+            <h2
+              className="mb-3 text-[10px] font-medium uppercase tracking-[0.18em]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#7e91a6' }}
             >
-              Data Sources
-            </h4>
+              Sources
+            </h2>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://www.nasa.gov/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-400 transition-colors"
-                >
-                  NASA <ExternalLink size={9} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://exoplanetarchive.ipac.caltech.edu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-400 transition-colors"
-                >
-                  NASA Exoplanet Archive <ExternalLink size={9} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://en.wikipedia.org/wiki/Solar_System"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-400 transition-colors"
-                >
-                  Wikipedia Space <ExternalLink size={9} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-400 transition-colors"
-                >
-                  <Github size={11} /> Research Repository
-                </a>
-              </li>
+              {SOURCES.map((source) => (
+                <li key={source.label}>
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[12px] text-[#8ea1b5] transition-colors hover:text-[#dceaf5]"
+                  >
+                    {source.label}
+                    <ExternalLink size={9} className="opacity-50" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div
-          className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
-          style={{ borderTop: '1px solid rgba(0, 212, 255, 0.05)' }}
+          className="flex flex-col items-start justify-between gap-4 border-t pt-6 md:flex-row md:items-center"
+          style={{ borderColor: 'rgba(0, 212, 255, 0.06)' }}
         >
-          <p className="text-[10px] text-gray-700 tracking-wider">
-            Interactive Space Research Platform 2026. Scientific accuracy over visual effects.
-          </p>
-          <div className="flex items-center gap-4 text-[10px] text-gray-700">
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" /> Research Database Online
-            </span>
-            <span>Last sync: Just now</span>
+          <div className="space-y-1">
+            <p className="text-[11px] text-[#8ea1b5]">
+              © 2026 Planet Research. An independent project by Tauseef Khan.
+            </p>
+            <p className="text-[10.5px] text-[#6f8499]">
+              Moon counts change as new satellites are confirmed. Figures reviewed December 2026.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-[11px]">
+            <a
+              href="https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#8ea1b5] transition-colors hover:text-[#dceaf5]"
+            >
+              <Github size={12} />
+              Source on GitHub
+            </a>
+            <a
+              href="https://science.nasa.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#8ea1b5] transition-colors hover:text-[#dceaf5]"
+            >
+              NASA Science
+              <ExternalLink size={9} className="opacity-50" />
+            </a>
           </div>
         </div>
       </div>

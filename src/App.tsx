@@ -14,8 +14,6 @@ import { PlanetGlobe } from './three/PlanetGlobe'
 import { KeyboardShortcuts } from './components/KeyboardShortcuts'
 import { BackToTop } from './components/BackToTop'
 import { PlanetCompare } from './components/PlanetCompare'
-import { MobileMenu } from './components/MobileMenu'
-import { SoundToggle } from './components/SoundToggle'
 import { QuickNav } from './components/QuickNav'
 import { SectionReveal } from './components/SectionReveal'
 import { ShimmerFallback } from './components/ShimmerFallback'
@@ -38,9 +36,9 @@ function SolarSystemSection() {
     { id: 'venus', name: 'Venus', type: 'Terrestrial', color: '#e8cda0', dist: '108.2M km', moons: 0, temp: '465°C', emoji: '♀' },
     { id: 'earth', name: 'Earth', type: 'Terrestrial', color: '#4a90d9', dist: '149.6M km', moons: 1, temp: '15°C', emoji: '🜨' },
     { id: 'mars', name: 'Mars', type: 'Terrestrial', color: '#c1440e', dist: '227.9M km', moons: 2, temp: '-65°C', emoji: '♂' },
-    { id: 'jupiter', name: 'Jupiter', type: 'Gas Giant', color: '#c88b3a', dist: '778.5M km', moons: 95, temp: '-110°C', emoji: '♃' },
-    { id: 'saturn', name: 'Saturn', type: 'Gas Giant', color: '#e8d5a3', dist: '1.43B km', moons: 146, temp: '-140°C', emoji: '♄' },
-    { id: 'uranus', name: 'Uranus', type: 'Ice Giant', color: '#73c2d6', dist: '2.87B km', moons: 28, temp: '-195°C', emoji: '⛢' },
+    { id: 'jupiter', name: 'Jupiter', type: 'Gas Giant', color: '#c88b3a', dist: '778.5M km', moons: 115, temp: '-110°C', emoji: '♃' },
+    { id: 'saturn', name: 'Saturn', type: 'Gas Giant', color: '#e8d5a3', dist: '1.43B km', moons: 293, temp: '-140°C', emoji: '♄' },
+    { id: 'uranus', name: 'Uranus', type: 'Ice Giant', color: '#73c2d6', dist: '2.87B km', moons: 29, temp: '-195°C', emoji: '⛢' },
     { id: 'neptune', name: 'Neptune', type: 'Ice Giant', color: '#3f54ba', dist: '4.50B km', moons: 16, temp: '-200°C', emoji: '♆' },
   ]
 
@@ -49,13 +47,17 @@ function SolarSystemSection() {
     <section id="solar-system" className="relative z-10 max-w-7xl mx-auto px-4 py-16">
       <div className="text-center mb-8">
         <h2
-          className="text-3xl md:text-4xl font-bold tracking-wider"
+          className="text-3xl md:text-4xl font-semibold tracking-tight"
           style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
         >
-          SOLAR <span style={{ color: '#00d4ff' }}>SYSTEM</span>
+          The <span style={{ color: '#00d4ff' }}>Solar System</span>
         </h2>
-        <p className="text-sm text-gray-500 mt-2">Click any planet to explore its 3D globe and full details</p>
-        <p className="text-[10px] text-gray-600 mt-1 tracking-wider">Planets orbit in real-time in the 3D scene above — hover for labels</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#8ea1b5]">
+          Eight worlds, one star, and a lot of space between them. Open any planet for the full guide.
+        </p>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-[#6f8499]">
+          Moon counts reflect IAU and JPL confirmations as of December 2026. The 3D scene above tracks their real orbital periods.
+        </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -67,6 +69,7 @@ function SolarSystemSection() {
               setSelectedPlanet(p.id)
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
+            aria-label={`Open the ${p.name} guide`}
             className="group rounded-xl p-4 text-left transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1"
             style={{
               background: 'rgba(13, 27, 42, 0.5)',
@@ -97,21 +100,21 @@ function SolarSystemSection() {
                 >
                   <span className="mr-1 opacity-60">{p.emoji}</span>{p.name}
                 </h3>
-                <p className="text-[9px] text-gray-600 tracking-wider">{p.type}</p>
+                <p className="text-[10px] text-[#7e91a6]">{p.type}</p>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 pt-2" style={{ borderTop: `1px solid ${p.color}11` }}>
               <div>
-                <div className="text-[8px] text-gray-600 tracking-wider uppercase">Distance</div>
-                <div className="text-[10px] text-gray-400">{p.dist}</div>
+                <div className="text-[9px] text-[#6f8499]">Distance</div>
+                <div className="text-[11px] text-[#b6c4d2]">{p.dist}</div>
               </div>
               <div>
-                <div className="text-[8px] text-gray-600 tracking-wider uppercase">Moons</div>
-                <div className="text-[10px] text-gray-400">{p.moons}</div>
+                <div className="text-[9px] text-[#6f8499]">Moons</div>
+                <div className="text-[11px] text-[#b6c4d2]">{p.moons}</div>
               </div>
               <div>
-                <div className="text-[8px] text-gray-600 tracking-wider uppercase">Temp</div>
-                <div className="text-[10px] text-gray-400">{p.temp}</div>
+                <div className="text-[9px] text-[#6f8499]">Temp</div>
+                <div className="text-[11px] text-[#b6c4d2]">{p.temp}</div>
               </div>
             </div>
           </button>
@@ -205,8 +208,6 @@ export default function App() {
       <PlanetGlobe />
       <KeyboardShortcuts />
       <BackToTop />
-      <MobileMenu />
-      <SoundToggle />
       <QuickNav />
 
       {/* Content overlay that scrolls over the 3D scene */}

@@ -1,61 +1,75 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Globe, Telescope, Rocket, Moon, Satellite, ExternalLink } from 'lucide-react'
+import { Globe, Telescope, Moon, CircleDot, Satellite, ExternalLink } from 'lucide-react'
 
 const ACCENT = '#00d4ff'
 
 const HUB_STATS = [
-  { label: 'Total Planets', value: '8', icon: Globe, color: '#4a90d9' },
-  { label: 'Known Exoplanets', value: '5,600+', icon: Telescope, color: '#ff6b4a' },
-  { label: 'Asteroids', value: '34,000+', icon: Rocket, color: '#c88b3a' },
-  { label: 'Moons', value: '200+', icon: Moon, color: '#b5b5b5' },
-  { label: 'Active Missions', value: '9', icon: Satellite, color: '#00ff64' },
+  { label: 'Planets', value: '8', icon: Globe, color: '#4a90d9' },
+  { label: 'Confirmed exoplanets', value: '6,476', icon: Telescope, color: '#ff6b4a' },
+  { label: 'Known moons', value: '456', icon: Moon, color: '#b5b5b5' },
+  { label: 'Known asteroids', value: '1.4M', icon: CircleDot, color: '#c88b3a' },
+  { label: 'Missions tracked', value: '22', icon: Satellite, color: '#00ff64' },
 ]
 
-const DISCOVERY_YEARS = [
+const EXOPLANET_TOTALS = [
   { year: 1995, count: 1 },
-  { year: 2000, count: 5 },
-  { year: 2005, count: 18 },
-  { year: 2010, count: 45 },
-  { year: 2011, count: 60 },
-  { year: 2012, count: 75 },
-  { year: 2013, count: 80 },
-  { year: 2014, count: 870 },
-  { year: 2015, count: 140 },
-  { year: 2016, count: 650 },
-  { year: 2017, count: 120 },
-  { year: 2018, count: 180 },
-  { year: 2019, count: 200 },
-  { year: 2020, count: 350 },
-  { year: 2021, count: 250 },
-  { year: 2022, count: 300 },
-  { year: 2023, count: 280 },
-  { year: 2024, count: 220 },
-  { year: 2025, count: 180 },
+  { year: 2000, count: 32 },
+  { year: 2005, count: 170 },
+  { year: 2010, count: 500 },
+  { year: 2014, count: 1800 },
+  { year: 2016, count: 3400 },
+  { year: 2018, count: 3800 },
+  { year: 2020, count: 4300 },
+  { year: 2022, count: 5100 },
+  { year: 2024, count: 5800 },
+  { year: 2026, count: 6476 },
 ]
 
-const PLANET_TYPES = [
-  { label: 'Gas Giants', pct: 35, color: '#c88b3a' },
-  { label: 'Super Earths', pct: 30, color: '#4a90d9' },
-  { label: 'Neptune-like', pct: 20, color: '#3f54ba' },
-  { label: 'Terrestrial', pct: 15, color: '#c1440e' },
+const DISCOVERY_METHODS = [
+  { label: 'Transit', value: '4,801', pct: 74.1, color: '#00d4ff' },
+  { label: 'Radial velocity', value: '1,206', pct: 18.6, color: '#5b8def' },
+  { label: 'Microlensing', value: '296', pct: 4.6, color: '#b07cff' },
+  { label: 'Direct imaging', value: '99', pct: 1.5, color: '#ffb400' },
+  { label: 'Other methods', value: '74', pct: 1.1, color: '#6f8499' },
 ]
 
-const RECENT_DISCOVERIES = [
-  { name: 'TOI-700 e', date: '2026-01', detail: 'Habitable zone terrestrial planet' },
-  { name: 'Kepler-1708 b', date: '2025-11', detail: 'Candidate exomoon around Kepler-1708' },
-  { name: 'LP 890-9 c', date: '2025-09', detail: 'Sub-Neptune in habitable zone' },
-  { name: 'GJ 1002 b', date: '2025-07', detail: 'Nearby rocky planet around red dwarf' },
-  { name: 'TOI-1452 b', date: '2025-05', detail: 'Ocean world candidate' },
+const RECENT_MILESTONES = [
+  { name: 'GJ 3378b', date: 'Jun 2026', detail: 'A super-Earth in the habitable zone, 25 light-years away' },
+  { name: 'Kamoʻoalewa', date: 'Jul 2026', detail: 'Tianwen-2 arrives at Earth’s quasi-moon' },
+  { name: 'Dimorphos', date: 'Nov 2026', detail: 'Hera maps the crater left by DART' },
+  { name: 'Voyager 1', date: 'Nov 2026', detail: 'First spacecraft to reach one light-day' },
+  { name: 'BepiColombo', date: 'Nov 2026', detail: 'Europe and Japan enter Mercury orbit' },
 ]
 
 const DATA_SOURCES = [
-  { name: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/', color: '#4a90d9' },
-  { name: 'JPL Small-Body Database', url: 'https://ssd.jpl.nasa.gov/', color: '#c88b3a' },
-  { name: 'Research Repository', url: 'https://github.com', color: ACCENT },
+  {
+    name: 'NASA Exoplanet Archive',
+    detail: 'Confirmed planets and discovery methods',
+    url: 'https://exoplanetarchive.ipac.caltech.edu/',
+    color: '#4a90d9',
+  },
+  {
+    name: 'JPL Solar System Dynamics',
+    detail: 'Planetary satellite counts and orbits',
+    url: 'https://ssd.jpl.nasa.gov/',
+    color: '#c88b3a',
+  },
+  {
+    name: 'NASA Science',
+    detail: 'Mission status and planetary fact sheets',
+    url: 'https://science.nasa.gov/',
+    color: '#00d4ff',
+  },
+  {
+    name: 'IAU Minor Planet Center',
+    detail: 'New moon and asteroid confirmations',
+    url: 'https://minorplanetcenter.net/',
+    color: '#b07cff',
+  },
 ]
 
-function AnimatedBar({ height, delay, color, count }: { height: number; delay: number; color: string; count: number }) {
+function AnimatedBar({ height, delay, color, count, showCount }: { height: number; delay: number; color: string; count: number; showCount: boolean }) {
   const [visible, setVisible] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -71,9 +85,9 @@ function AnimatedBar({ height, delay, color, count }: { height: number; delay: n
   }, [])
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-1 flex-1">
+    <div ref={ref} className="flex flex-1 flex-col items-center gap-1">
       <div
-        className="text-[8px] text-gray-600 transition-all duration-700"
+        className="text-[8px] text-[#6f8499] transition-all duration-700"
         style={{
           fontFamily: '"JetBrains Mono", monospace',
           opacity: visible ? 1 : 0,
@@ -81,13 +95,13 @@ function AnimatedBar({ height, delay, color, count }: { height: number; delay: n
           transitionDelay: `${delay + 200}ms`,
         }}
       >
-        {count}
+        {showCount ? count : ''}
       </div>
       <div
         className="w-full rounded-t transition-all duration-700"
         style={{
           height: visible ? height : 0,
-          background: `linear-gradient(180deg, ${color}, ${color}66)`,
+          background: `linear-gradient(180deg, ${color}, ${color}55)`,
           transitionDelay: `${delay}ms`,
           minHeight: 2,
         }}
@@ -98,240 +112,220 @@ function AnimatedBar({ height, delay, color, count }: { height: number; delay: n
 
 export function DataHub() {
   return (
-    <section className="relative z-10 max-w-7xl mx-auto px-4 py-16">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <div className="mb-8">
-          <h2
-            className="text-3xl md:text-4xl font-bold tracking-wider"
-            style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
-          >
-            DATA <span style={{ color: ACCENT }}>HUB</span>
-          </h2>
-          <p className="text-sm text-gray-500 mt-2">Space exploration statistics and discoveries</p>
+    <section className="relative z-10 mx-auto max-w-7xl px-4 py-16">
+      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2
+              className="text-3xl font-semibold tracking-tight md:text-4xl"
+              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
+            >
+              Data <span style={{ color: ACCENT }}>hub</span>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#8ea1b5]">
+              The numbers behind the atlas, with the agencies that publish them.
+            </p>
+          </div>
+          <span className="rounded-full border border-white/[0.08] px-3 py-1.5 text-[10.5px] text-[#7e91a6]">
+            Reviewed December 2026
+          </span>
         </div>
 
-        {/* Stats row */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
+        <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-5">
           {HUB_STATS.map((stat, i) => {
             const Icon = stat.icon
             return (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="rounded-xl p-4 text-center"
-                style={{
-                  background: 'rgba(13, 27, 42, 0.5)',
-                  border: '1px solid rgba(0, 212, 255, 0.08)',
-                }}
+                transition={{ delay: i * 0.06 }}
+                className="rounded-xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.96] p-4 backdrop-blur-sm"
               >
-                <div className="w-8 h-8 rounded-lg mx-auto mb-2 flex items-center justify-center" style={{ background: `${stat.color}12` }}>
-                  <Icon size={16} color={stat.color} />
+                <div className="mb-2 flex items-center gap-2">
+                  <Icon size={14} strokeWidth={1.8} color={stat.color} />
+                  <span className="text-[10.5px] leading-snug text-[#7e91a6]">{stat.label}</span>
                 </div>
                 <div
-                  className="text-lg font-bold mb-0.5"
+                  className="text-lg font-semibold"
                   style={{ color: stat.color, fontFamily: '"JetBrains Mono", monospace' }}
                 >
                   {stat.value}
                 </div>
-                <div className="text-[9px] text-gray-600 uppercase tracking-wider">{stat.label}</div>
               </motion.div>
             )
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          {/* Bar chart */}
+        <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl p-5"
-            style={{
-              background: 'rgba(13, 27, 42, 0.5)',
-              border: '1px solid rgba(0, 212, 255, 0.08)',
-            }}
+            className="rounded-2xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.96] p-5 backdrop-blur-sm"
           >
             <h3
-              className="text-xs font-semibold tracking-wider mb-1 uppercase"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#8899aa' }}
+              className="text-[13px] font-medium text-[#dceaf5]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif' }}
             >
-              Exoplanet Discoveries by Year
+              Known exoplanets, 1995–2026
             </h3>
-            <p className="text-[10px] text-gray-600 mb-4">Confirmed exoplanets discovered per year</p>
-            <div className="flex items-end gap-0.5" style={{ height: 140 }}>
-              {DISCOVERY_YEARS.map((d, i) => {
-                const maxCount = Math.max(...DISCOVERY_YEARS.map((y) => y.count))
+            <p className="mt-1 text-[11px] leading-relaxed text-[#7e91a6]">
+              Cumulative confirmed planets in the NASA Exoplanet Archive. Early totals are approximate.
+            </p>
+            <div className="mt-5 flex items-end gap-0.5" style={{ height: 140 }}>
+              {EXOPLANET_TOTALS.map((d, i) => {
+                const maxCount = Math.max(...EXOPLANET_TOTALS.map((y) => y.count))
                 const height = (d.count / maxCount) * 120
-                const isKepler = d.year === 2014
                 return (
                   <AnimatedBar
                     key={d.year}
                     height={height}
-                    delay={i * 40}
-                    color={isKepler ? '#ff6b4a' : ACCENT}
+                    delay={i * 45}
+                    color={d.year >= 2024 ? '#ff6b4a' : ACCENT}
                     count={d.count}
+                    showCount={i === 0 || d.year === 2010 || i === EXOPLANET_TOTALS.length - 1}
                   />
                 )
               })}
             </div>
-            <div className="flex justify-between mt-2">
-              <span className="text-[8px] text-gray-600" style={{ fontFamily: '"JetBrains Mono", monospace' }}>1995</span>
-              <span className="text-[8px] text-gray-600" style={{ fontFamily: '"JetBrains Mono", monospace' }}>2025</span>
+            <div className="mt-2 flex justify-between">
+              <span className="text-[9px] text-[#6f8499]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>1995</span>
+              <span className="text-[9px] text-[#6f8499]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>2010</span>
+              <span className="text-[9px] text-[#6f8499]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>2026</span>
             </div>
           </motion.div>
 
-          {/* Pie chart (conic gradient) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="rounded-2xl p-5"
-            style={{
-              background: 'rgba(13, 27, 42, 0.5)',
-              border: '1px solid rgba(0, 212, 255, 0.08)',
-            }}
+            transition={{ delay: 0.08 }}
+            className="rounded-2xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.96] p-5 backdrop-blur-sm"
           >
             <h3
-              className="text-xs font-semibold tracking-wider mb-1 uppercase"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#8899aa' }}
+              className="text-[13px] font-medium text-[#dceaf5]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif' }}
             >
-              Planet Type Distribution
+              How we find them
             </h3>
-            <p className="text-[10px] text-gray-600 mb-4">Among confirmed exoplanets</p>
-            <div className="flex items-center gap-6">
-              <div
-                className="w-36 h-36 rounded-full flex-shrink-0"
-                style={{
-                  background: (() => {
-                    let acc = 0
-                    return `conic-gradient(${PLANET_TYPES.map((t) => {
-                      const start = acc
-                      acc += t.pct
-                      return `${t.color} ${start}% ${acc}%`
-                    }).join(', ')})`
-                  })(),
-                  boxShadow: '0 0 20px rgba(0,0,0,0.3)',
-                }}
-              />
-              <div className="space-y-2.5">
-                {PLANET_TYPES.map((t) => (
-                  <div key={t.label} className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-sm" style={{ background: t.color }} />
-                    <span className="text-[11px] text-gray-400">{t.label}</span>
-                    <span
-                      className="text-[10px] text-gray-600 ml-auto"
-                      style={{ fontFamily: '"JetBrains Mono", monospace' }}
-                    >
-                      {t.pct}%
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#7e91a6]">
+              Share of confirmed exoplanets by discovery method, from the NASA Exoplanet Archive.
+            </p>
+
+            <div className="mt-5 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Discovery method share: transit 74.2 percent, radial velocity 18.6 percent, microlensing 4.6 percent, direct imaging 1.5 percent, other 1.1 percent">
+              {DISCOVERY_METHODS.map((method) => (
+                <div
+                  key={method.label}
+                  style={{ width: `${method.pct}%`, background: method.color }}
+                  title={`${method.label}: ${method.pct}%`}
+                />
+              ))}
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              {DISCOVERY_METHODS.map((method) => (
+                <div key={method.label} className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-sm" style={{ background: method.color }} />
+                  <span className="text-[11.5px] text-[#b6c4d2]">{method.label}</span>
+                  <span
+                    className="ml-auto text-[10.5px] text-[#7e91a6]"
+                    style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                  >
+                    {method.value}
+                  </span>
+                  <span
+                    className="w-11 text-right text-[10.5px] text-[#6f8499]"
+                    style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                  >
+                    {method.pct}%
+                  </span>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent discoveries */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl p-5"
-            style={{
-              background: 'rgba(13, 27, 42, 0.5)',
-              border: '1px solid rgba(0, 212, 255, 0.08)',
-            }}
+            className="rounded-2xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.96] p-5 backdrop-blur-sm"
           >
             <h3
-              className="text-xs font-semibold tracking-wider mb-4 uppercase"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#8899aa' }}
+              className="mb-4 text-[13px] font-medium text-[#dceaf5]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif' }}
             >
-              Recent Discoveries
+              Recent milestones
             </h3>
-            <div className="space-y-3">
-              {RECENT_DISCOVERIES.map((d, i) => (
+            <div className="space-y-1.5">
+              {RECENT_MILESTONES.map((item, i) => (
                 <motion.div
-                  key={d.name}
-                  initial={{ opacity: 0, x: -10 }}
+                  key={item.name}
+                  initial={{ opacity: 0, x: -8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.06 }}
-                  className="flex items-center gap-3 p-2.5 rounded-lg transition-colors hover:bg-white/[0.02]"
+                  transition={{ delay: i * 0.05 }}
+                  className="flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/[0.025]"
                 >
-                  <div className="w-1.5 h-1.5 rounded-full" style={{ background: ACCENT }} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] text-gray-300 font-semibold" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
-                      {d.name}
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: ACCENT }} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[12px] font-medium text-[#dceaf5]" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
+                      {item.name}
                     </div>
-                    <div className="text-[9px] text-gray-600 truncate">{d.detail}</div>
+                    <div className="text-[10.5px] leading-relaxed text-[#7e91a6]">{item.detail}</div>
                   </div>
                   <span
-                    className="text-[9px] text-gray-600 flex-shrink-0"
+                    className="shrink-0 text-[9.5px] text-[#6f8499]"
                     style={{ fontFamily: '"JetBrains Mono", monospace' }}
                   >
-                    {d.date}
+                    {item.date}
                   </span>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* Data sources */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="rounded-2xl p-5"
-            style={{
-              background: 'rgba(13, 27, 42, 0.5)',
-              border: '1px solid rgba(0, 212, 255, 0.08)',
-            }}
+            transition={{ delay: 0.08 }}
+            className="rounded-2xl border border-[#00d4ff]/10 bg-[#0b1626]/[0.96] p-5 backdrop-blur-sm"
           >
             <h3
-              className="text-xs font-semibold tracking-wider mb-4 uppercase"
-              style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#8899aa' }}
+              className="mb-4 text-[13px] font-medium text-[#dceaf5]"
+              style={{ fontFamily: '"Space Grotesk", sans-serif' }}
             >
-              Data Sources
+              Where the numbers come from
             </h3>
-            <div className="space-y-3">
+            <div className="space-y-1">
               {DATA_SOURCES.map((source, i) => (
                 <motion.a
                   key={source.name}
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ opacity: 0, x: -8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex items-center gap-3 p-3 rounded-xl transition-all hover:scale-[1.01]"
-                  style={{
-                    background: 'rgba(0, 0, 0, 0.2)',
-                    border: `1px solid ${source.color}15`,
-                  }}
+                  transition={{ delay: i * 0.05 }}
+                  className="group flex items-start gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-white/[0.03]"
                 >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: `${source.color}12`, border: `1px solid ${source.color}20` }}
-                  >
-                    <Globe size={14} color={source.color} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-[11px] text-gray-300 font-semibold" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
-                      {source.name}
-                    </div>
-                    <div className="text-[9px] text-gray-600 truncate">{source.url}</div>
-                  </div>
-                  <ExternalLink size={12} color="#556677" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: source.color }} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[12px] font-medium text-[#dceaf5]">{source.name}</span>
+                    <span className="block text-[10.5px] leading-relaxed text-[#7e91a6]">{source.detail}</span>
+                  </span>
+                  <ExternalLink size={11} className="mt-1 shrink-0 text-[#52687c] transition-colors group-hover:text-[#00d4ff]" />
                 </motion.a>
               ))}
             </div>
+            <p className="mt-3 border-t border-white/[0.05] pt-3 text-[10.5px] leading-relaxed text-[#6f8499]">
+              Counts are snapshots, not live feeds. They change as observations are confirmed.
+            </p>
           </motion.div>
         </div>
       </motion.div>

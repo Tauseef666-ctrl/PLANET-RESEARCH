@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useStore } from '../store/useStore'
 
 const BOOT_SEQUENCE = [
-  'Initializing space systems...',
-  'Loading star database...',
-  'Calibrating planetary orbits...',
-  'Syncing exoplanet database...',
-  'Loading mission data...',
-  'Generating 3D environment...',
-  'Rendering cosmos...',
+  'Loading the star catalogue...',
+  'Placing the planets in orbit...',
+  'Loading moons and mission records...',
+  'Preparing the 3D scene...',
+  'Calibrating the camera...',
+  'Rendering the cosmos...',
+  'Almost ready...',
 ]
 
 export function LoadingScreen() {
@@ -53,23 +53,23 @@ export function LoadingScreen() {
               className="mb-10"
             >
               <h1
-                className="text-3xl md:text-4xl font-bold tracking-[0.3em] uppercase mb-3"
+                className="text-2xl md:text-3xl font-semibold tracking-[0.22em] uppercase mb-3"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
                   color: '#00d4ff',
                   textShadow: '0 0 30px rgba(0, 212, 255, 0.4)',
                 }}
               >
-                INITIALIZING
+                Planet Research
               </h1>
               <h2
-                className="text-lg tracking-[0.5em] uppercase"
+                className="text-[13px] tracking-[0.06em]"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
-                  color: '#334455',
+                  color: '#7e91a6',
                 }}
               >
-                SPACE SYSTEM
+                A field guide to the Solar System
               </h2>
             </motion.div>
 
@@ -122,14 +122,14 @@ export function LoadingScreen() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="mt-8 text-lg tracking-[0.4em] uppercase"
+                className="mt-8 text-sm tracking-[0.08em]"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
                   color: '#00d4ff',
                   textShadow: '0 0 20px rgba(0, 212, 255, 0.6)',
                 }}
               >
-                SYSTEM ONLINE
+                Ready to explore
               </motion.div>
             )}
           </div>
