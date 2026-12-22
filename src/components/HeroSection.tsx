@@ -142,6 +142,9 @@ export function HeroSection() {
           >
             See active missions
           </button>
+          <span className="text-[11px] text-[#6f8499]">
+            Everything is on this page — scroll or use the top bar to jump to any section.
+          </span>
         </motion.div>
       </motion.div>
 

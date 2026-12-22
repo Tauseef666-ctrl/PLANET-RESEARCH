@@ -20,7 +20,6 @@ import {
   Telescope,
   Database,
   Moon,
-  ChevronDown,
   ChevronRight,
 } from 'lucide-react'
 import { useStore, ActiveView, GraphicsQuality } from '../store/useStore'
@@ -103,7 +102,7 @@ const EXPLORE_ITEMS: NavItem[] = [
   },
   {
     id: 'about',
-    label: 'About the project',
+    label: 'About',
     description: 'How this atlas is put together',
     sectionId: 'about',
     icon: Info,
@@ -125,6 +124,8 @@ const SECTION_GROUPS: { label: string; items: NavItem[] }[] = [
   },
 ]
 
+const NAV_ITEMS: NavItem[] = SECTION_GROUPS.flatMap((group) => group.items)
+
 const SECTION_TO_NAV: Record<string, string> = {
   'solar-system': 'solar-system',
   moons: 'moon',
@@ -145,7 +146,6 @@ const QUALITY_OPTIONS: { value: GraphicsQuality; label: string }[] = [
 ]
 
 export function Navbar() {
-  const [exploreOpen, setExploreOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -192,7 +192,6 @@ export function Navbar() {
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
-      setExploreOpen(false)
       setMobileOpen(false)
       setSettingsOpen(false)
     }
@@ -213,14 +212,13 @@ export function Navbar() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false)
+      if (window.innerWidth >= 1024) setMobileOpen(false)
     }
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
   const closeMenus = () => {
-    setExploreOpen(false)
     setMobileOpen(false)
     setSettingsOpen(false)
   }
@@ -264,8 +262,6 @@ export function Navbar() {
     if (activeView === 'satellites') return item.id === 'satellites'
     return scrolledSection === item.id
   }
-
-  const exploreActive = EXPLORE_ITEMS.some(isActive)
 
   const handleMobileKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return
@@ -324,37 +320,25 @@ export function Navbar() {
                 >
                   PLANET <span style={{ color: '#00d4ff' }}>RESEARCH</span>
                 </span>
-                <span className="mt-1 hidden text-[9px] tracking-[0.2em] text-[#7e91a6] sm:block">
+                <span className="mt-1 hidden text-[9px] tracking-[0.2em] text-[#7e91a6] xl:block">
                   A FIELD GUIDE TO SPACE
                 </span>
               </span>
             </button>
 
-            <div className="hidden items-center gap-3 md:flex">
-              <button
-                onClick={() => {
-                  sounds.play('click')
-                  setExploreOpen((open) => !open)
-                  setSettingsOpen(false)
-                }}
-                aria-expanded={exploreOpen}
-                aria-controls="explore-menu"
-                className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/[0.05] hover:text-white"
-                style={{
-                  color: exploreOpen || exploreActive ? '#00d4ff' : '#a9b8c8',
-                  background: exploreOpen ? 'rgba(0, 212, 255, 0.07)' : 'transparent',
-                }}
-              >
-                Explore all sections
-                <ChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${exploreOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-              <span className="hidden text-[11px] text-[#6f8499] lg:inline">
-                Everything is on the home page
-              </span>
-            </div>
+            <nav aria-label="Sections" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item)}
+                  aria-current={isActive(item) ? 'page' : undefined}
+                  className="shrink-0 whitespace-nowrap rounded-full px-1.5 py-2 text-[11px] font-medium transition-colors hover:bg-white/[0.05] hover:text-white xl:px-3 xl:text-[13px]"
+                  style={{ color: isActive(item) ? '#00d4ff' : '#a9b8c8' }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
 
             <div className="flex items-center gap-0.5 sm:gap-1">
               <button
@@ -387,7 +371,6 @@ export function Navbar() {
                 onClick={() => {
                   sounds.play('click')
                   setSettingsOpen((open) => !open)
-                  setExploreOpen(false)
                 }}
                 className={`${iconButtonClass} hidden md:inline-flex`}
                 aria-label="Display settings"
@@ -402,10 +385,9 @@ export function Navbar() {
                 onClick={() => {
                   sounds.play('click')
                   setMobileOpen(true)
-                  setExploreOpen(false)
                   setSettingsOpen(false)
                 }}
-                className="ml-0.5 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#dceaf5] transition-colors hover:bg-white/[0.06] md:hidden"
+                className="ml-0.5 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#dceaf5] transition-colors hover:bg-white/[0.06] lg:hidden"
                 aria-label="Open site menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
@@ -417,7 +399,7 @@ export function Navbar() {
         </div>
 
         <AnimatePresence>
-          {(exploreOpen || settingsOpen) && (
+          {settingsOpen && (
             <motion.button
               key="nav-backdrop"
               initial={{ opacity: 0 }}
@@ -425,61 +407,10 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-40 cursor-default"
               style={{ background: 'rgba(2, 2, 10, 0.35)', backdropFilter: 'blur(2px)' }}
-              onClick={() => {
-                setExploreOpen(false)
-                setSettingsOpen(false)
-              }}
+              onClick={() => setSettingsOpen(false)}
               aria-label="Close menu"
               tabIndex={-1}
             />
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {exploreOpen && (
-            <motion.div
-              key="explore-menu"
-              id="explore-menu"
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-1/2 top-[60px] z-50 hidden max-h-[calc(100vh-88px)] w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-2xl md:block"
-              style={{
-                background: 'linear-gradient(160deg, rgba(7, 12, 26, 0.98), rgba(4, 7, 18, 0.98))',
-                border: '1px solid rgba(0, 212, 255, 0.16)',
-                boxShadow: '0 24px 80px rgba(0, 0, 0, 0.65), 0 0 48px rgba(0, 212, 255, 0.06)',
-                backdropFilter: 'blur(24px)',
-                WebkitBackdropFilter: 'blur(24px)',
-              }}
-            >
-              <div className="border-b border-white/[0.06] px-5 py-3.5">
-                <p className="text-[12px] leading-relaxed text-[#a9b8c8]">
-                  Every section is on the home page — scroll to explore, or jump to one below.
-                </p>
-              </div>
-              <div className="grid grid-cols-[1.1fr_1fr_0.85fr] gap-4 p-4">
-                {SECTION_GROUPS.map((group, index) => (
-                  <div key={group.label} className={index > 0 ? 'border-l border-white/[0.05] pl-3' : undefined}>
-                    <p className="px-3 pb-1.5 pt-1 text-[10px] font-medium tracking-[0.12em] text-[#6f8499]">
-                      {group.label}
-                    </p>
-                    {group.items.map((item) => (
-                      <ExploreItem key={item.id} item={item} active={isActive(item)} onClick={() => handleNavClick(item)} />
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-[11px] text-[#7e91a6]">
-                <span>Satellites opens as its own page</span>
-                <span className="flex items-center gap-1.5">
-                  <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-[#a9b8c8]">
-                    Esc
-                  </kbd>
-                  closes the menu
-                </span>
-              </div>
-            </motion.div>
           )}
         </AnimatePresence>
 
@@ -575,7 +506,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[80] md:hidden"
+            className="fixed inset-0 z-[80] lg:hidden"
             style={{ background: '#050510' }}
             onKeyDown={handleMobileKeyDown}
           >
@@ -701,45 +632,5 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
-  )
-}
-
-function ExploreItem({
-  item,
-  active,
-  onClick,
-}: {
-  item: NavItem
-  active: boolean
-  onClick: () => void
-}) {
-  const Icon = item.icon
-  return (
-    <button
-      onClick={onClick}
-      aria-current={active ? 'page' : undefined}
-      className="group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.04]"
-    >
-      <span
-        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-        style={{
-          background: active ? 'rgba(0, 212, 255, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-          border: `1px solid ${active ? 'rgba(0, 212, 255, 0.26)' : 'rgba(255, 255, 255, 0.05)'}`,
-        }}
-      >
-        <Icon size={14} strokeWidth={1.8} color={active ? '#00d4ff' : '#8ea1b5'} />
-      </span>
-      <span className="min-w-0">
-        <span
-          className="block text-[12px] font-medium transition-colors group-hover:text-white"
-          style={{ color: active ? '#00d4ff' : '#e8f0f8' }}
-        >
-          {item.label}
-        </span>
-        <span className="mt-0.5 block text-[10.5px] leading-relaxed text-[#7e91a6]">
-          {item.description}
-        </span>
-      </span>
-    </button>
   )
 }
