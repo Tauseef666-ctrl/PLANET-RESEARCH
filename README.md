@@ -47,13 +47,19 @@ mission-control-inspired interface — powered by React, Three.js, and TypeScrip
 - 12 major moons across the Solar System with scientific data
 - Surface properties, gravity, atmosphere, and mission history
 
+### 🛰️ Satellite Snapshot
+- 232-object sample from five CelesTrak groups: Starlink, OneWeb, Intelsat, GEO relays, and GPS
+- Full detail cards with NORAD ID, orbit, operator, agency, purpose, launch year, inclination, and period
+- Orbit and group filters, search, 3D orbital illustration, and launch-year timeline
+- Manually refreshed snapshot — not a live feed or the full orbital catalog
+
 ### 🚀 Mission Control
 - Past, active, and future space missions
 - Detailed objectives, payloads, and discovery timelines
 
 ### 📊 Research Dashboard
-- Animated counters and data visualizations
-- Research sync status and GitHub integration
+- Reviewed counts for exoplanets, moons, missions, and asteroids
+- Discovery-method breakdown, yearly milestones, and cited data sources
 
 ### 🔍 Interactive Search
 - Fuzzy search across every celestial object (`Ctrl/⌘ + K`)
@@ -124,6 +130,7 @@ npm run preview    # serve the production build locally
 | `npm run lint:fix`    | Run ESLint with autofix                       |
 | `npm run typecheck`   | Type-check without emitting                    |
 | `npm run check`       | Full quality gate: typecheck + lint + build   |
+| `npm run fetch:satellites` | Refresh the bundled CelesTrak satellite snapshot (manual, network required) |
 | `npm run clean`       | Remove the `dist/` output directory           |
 
 ---
@@ -238,6 +245,7 @@ Found a vulnerability? Please report it privately — see [**SECURITY.md**](./SE
 
 - **NASA** — Planetary fact sheets and mission data
 - **NASA Exoplanet Archive** — Confirmed exoplanet catalog
+- **CelesTrak** — Satellite orbital elements for the bundled 232-object snapshot (manually refreshed with `npm run fetch:satellites`; reviewed 22 December 2026)
 - **Wikimedia Commons / NASA imagery** — Celestial-body photos, bundled locally (same-origin) with procedural fallbacks
 
 ---

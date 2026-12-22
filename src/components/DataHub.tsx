@@ -6,9 +6,9 @@ const ACCENT = '#00d4ff'
 
 const HUB_STATS = [
   { label: 'Planets', value: '8', icon: Globe, color: '#4a90d9' },
-  { label: 'Confirmed exoplanets', value: '6,476', icon: Telescope, color: '#ff6b4a' },
+  { label: 'Confirmed exoplanets', value: '6,488', icon: Telescope, color: '#ff6b4a' },
   { label: 'Known moons', value: '456', icon: Moon, color: '#b5b5b5' },
-  { label: 'Known asteroids', value: '1.4M', icon: CircleDot, color: '#c88b3a' },
+  { label: 'Known asteroids', value: '1.6M', icon: CircleDot, color: '#c88b3a' },
   { label: 'Missions tracked', value: '22', icon: Satellite, color: '#00ff64' },
 ]
 
@@ -23,15 +23,15 @@ const EXOPLANET_TOTALS = [
   { year: 2020, count: 4300 },
   { year: 2022, count: 5100 },
   { year: 2024, count: 5800 },
-  { year: 2026, count: 6476 },
+  { year: 2026, count: 6488 },
 ]
 
 const DISCOVERY_METHODS = [
-  { label: 'Transit', value: '4,801', pct: 74.1, color: '#00d4ff' },
-  { label: 'Radial velocity', value: '1,206', pct: 18.6, color: '#5b8def' },
+  { label: 'Transit', value: '4,803', pct: 74.0, color: '#00d4ff' },
+  { label: 'Radial velocity', value: '1,207', pct: 18.6, color: '#5b8def' },
   { label: 'Microlensing', value: '296', pct: 4.6, color: '#b07cff' },
   { label: 'Direct imaging', value: '99', pct: 1.5, color: '#ffb400' },
-  { label: 'Other methods', value: '74', pct: 1.1, color: '#6f8499' },
+  { label: 'Other methods', value: '83', pct: 1.3, color: '#6f8499' },
 ]
 
 const RECENT_MILESTONES = [
@@ -39,7 +39,7 @@ const RECENT_MILESTONES = [
   { name: 'Kamoʻoalewa', date: 'Jul 2026', detail: 'Tianwen-2 arrives at Earth’s quasi-moon' },
   { name: 'Dimorphos', date: 'Nov 2026', detail: 'Hera maps the crater left by DART' },
   { name: 'Voyager 1', date: 'Nov 2026', detail: 'First spacecraft to reach one light-day' },
-  { name: 'BepiColombo', date: 'Nov 2026', detail: 'Europe and Japan enter Mercury orbit' },
+  { name: 'BepiColombo', date: 'Nov 2026', detail: 'Europe and Japan enter Mercury orbit; the two spacecraft separate on 9 December' },
 ]
 
 const DATA_SOURCES = [
@@ -127,7 +127,7 @@ export function DataHub() {
             </p>
           </div>
           <span className="rounded-full border border-white/[0.08] px-3 py-1.5 text-[10.5px] text-[#7e91a6]">
-            Reviewed December 2026
+            Reviewed 22 December 2026
           </span>
         </div>
 
@@ -214,7 +214,7 @@ export function DataHub() {
               Share of confirmed exoplanets by discovery method, from the NASA Exoplanet Archive.
             </p>
 
-            <div className="mt-5 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Discovery method share: transit 74.2 percent, radial velocity 18.6 percent, microlensing 4.6 percent, direct imaging 1.5 percent, other 1.1 percent">
+            <div className="mt-5 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Discovery method share: transit 74.0 percent, radial velocity 18.6 percent, microlensing 4.6 percent, direct imaging 1.5 percent, other 1.3 percent">
               {DISCOVERY_METHODS.map((method) => (
                 <div
                   key={method.label}

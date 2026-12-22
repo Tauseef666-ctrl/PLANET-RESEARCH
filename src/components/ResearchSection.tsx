@@ -65,13 +65,13 @@ const RESEARCH_CARDS: ResearchCard[] = [
     icon: Rocket,
   },
   {
-    title: 'Mercury, meet your new orbiters',
-    date: '21 November 2026',
+    title: 'BepiColombo splits into two Mercury orbiters',
+    date: '9 December 2026',
     source: 'ESA / JAXA',
     category: 'Mercury',
     description:
-      'BepiColombo entered orbit after eight years of flybys. Its two spacecraft separate in December and begin science in April 2027.',
-    link: 'https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge',
+      'The Mercury Planetary Orbiter and Mio separated 8,847 km above Mercury after arriving in orbit on 21 November. Science begins in April 2027.',
+    link: 'https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury',
     icon: Globe,
   },
   {
@@ -169,7 +169,7 @@ export function ResearchSection() {
         </div>
 
         <p className="mt-5 text-[11px] leading-relaxed text-[#6f8499]">
-          Hand-picked from primary sources and reviewed in December 2026. Nothing on this page updates automatically.
+          Hand-picked from primary sources and reviewed on 22 December 2026. Nothing on this page updates automatically.
         </p>
       </motion.div>
     </section>

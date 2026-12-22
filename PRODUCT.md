@@ -27,7 +27,7 @@ One real-time 3D Solar System that doubles as the navigation into curated planet
 
 - Static client-side Vite SPA deployed on Vercel; no backend, accounts, or runtime API.
 - Datasets and imagery are bundled at build time; celestial textures live same-origin with procedural fallbacks.
-- Satellite data is a manual CelesTrak snapshot refreshed with `npm run fetch:satellites`.
+- Satellite data is a manual CelesTrak snapshot refreshed with `npm run fetch:satellites`; it is not auto-updated by CI.
 - The home route is a single scrolling experience; nav switches active views; global search opens with Ctrl/⌘+K.
 - Public demo at `planet-research.vercel.app`; source is open on GitHub under the MIT license.
 
@@ -43,7 +43,7 @@ One real-time 3D Solar System that doubles as the navigation into curated planet
 **Constraints and known gaps**
 
 - Client-only and static-hosted: no backend, authentication, or live data fetching at runtime.
-- The bundled catalogs are curated samples. Aggregate counts shown in the Data hub (6,476 confirmed exoplanets, 456 known moons, 1.4M known asteroids, 22 tracked missions) are cited from NASA, JPL, and IAU sources; the interactive exoplanet and asteroid catalogs remain deliberately small selections. Never fill gaps with invented records, and label every count with its source and review date.
+- The bundled catalogs are curated samples. Aggregate counts shown in the Data hub (6,488 confirmed exoplanets, 456 known moons, 1.6M known asteroids, 22 tracked missions) are cited from NASA, JPL, and IAU sources; the interactive exoplanet and asteroid catalogs remain deliberately small selections. Never fill gaps with invented records, and label every count with its source and review date.
 - The exoplanet catalog is a 15-object hand-written sample, not the full NASA Exoplanet Archive. The asteroid catalog is 22 curated entries, not a survey.
 - Do not fabricate research papers, "sync" status, GitHub integration, testimonials, or user metrics. Only the public repository link is real.
 - Performance must hold on mobile and on lower graphics profiles.

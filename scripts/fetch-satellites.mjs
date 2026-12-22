@@ -14,7 +14,8 @@ const GROUP_METADATA = {
 
 const PER_GROUP_LIMIT = 50
 const REQUEST_DELAY_MS = 1200
-const REQUEST_TIMEOUT_MS = 10000
+const REQUEST_TIMEOUT_MS = 60000
+const FETCH_ATTEMPTS = 3
 
 const ORBIT_TYPE_HEURISTIC = (meanMotion, eccentricity) => {
   const mm = Number(meanMotion)
@@ -34,20 +35,30 @@ const launchDateFromObjectId = (objectId) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function fetchJson(url) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'planet-research/1.0 (+https://planet-research.vercel.app)',
-      },
-      signal: controller.signal,
-    })
-    if (!res.ok) throw new Error(`Fetch failed (${res.status}) for ${url}`)
-    return res.json()
-  } finally {
-    clearTimeout(timer)
+  let lastError
+  for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt++) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+    try {
+      const res = await fetch(url, {
+        headers: {
+          'User-Agent': 'planet-research/1.0 (+https://planet-research.vercel.app)',
+        },
+        signal: controller.signal,
+      })
+      if (!res.ok) throw new Error(`Fetch failed (${res.status}) for ${url}`)
+      return await res.json()
+    } catch (err) {
+      lastError = err
+      if (attempt < FETCH_ATTEMPTS) {
+        console.warn(`Attempt ${attempt} failed for ${url}: ${err.message}. Retrying...`)
+        await sleep(2000 * attempt)
+      }
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  throw lastError
 }
 
 async function fetchGroup(group) {
@@ -69,7 +80,7 @@ async function fetchGroup(group) {
       periodMinutes: r.MEAN_MOTION != null ? Math.round(1440 / Number(r.MEAN_MOTION)) : undefined,
     }))
     .filter((s) => s.launchDate)
-    .sort((a, b) => (a.launchDate < b.launchDate ? 1 : -1))
+    .sort((a, b) => (a.launchDate < b.launchDate ? 1 : a.launchDate > b.launchDate ? -1 : Number(b.noradId) - Number(a.noradId)))
     .slice(0, PER_GROUP_LIMIT)
 }
 
@@ -79,12 +90,7 @@ async function main() {
   const counts = {}
 
   for (const group of GROUPS) {
-    let entries = []
-    try {
-      entries = await fetchGroup(group)
-    } catch (err) {
-      console.warn(`Skipping group "${group}": ${err.message}`)
-    }
+    const entries = await fetchGroup(group)
     for (const e of entries) {
       if (seen.has(e.noradId)) continue
       seen.add(e.noradId)

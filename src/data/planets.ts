@@ -71,7 +71,7 @@ export const PLANETS: PlanetData[] = [
       'Mercury has massive iron cliffs called lobate scarps up to 3 km tall',
       'Despite being closest to the Sun, Venus is actually hotter due to its atmosphere',
     ],
-    explorationStatus: 'Visited by Mariner 10 (1974–1975) and MESSENGER (2011–2015); BepiColombo entered orbit in November 2026, with science beginning in April 2027',
+    explorationStatus: 'Visited by Mariner 10 (1974–1975) and MESSENGER (2011–2015); BepiColombo entered orbit in November 2026 and its two orbiters separated in December 2026, with science beginning in April 2027',
     surfaceTemperature: '-180°C to 430°C',
     magneticField: 'Weak global magnetic field (~1% the strength of Earth\'s)',
     oxygenPresence: 'Trace amounts of O₂ bound to surface minerals',

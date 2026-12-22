@@ -34,6 +34,7 @@ export const MISSIONS: MissionData[] = [
     objective: 'Map Mercury’s surface, interior, and magnetic environment',
     discoveries: [
       'Entered Mercury orbit on 21 November 2026',
+      'Mercury Planetary Orbiter and Mio separated on 9 December 2026',
       'First mission to orbit Mercury with two spacecraft',
       'Science operations begin in April 2027',
     ],
@@ -215,7 +216,7 @@ export const MISSIONS: MissionData[] = [
     status: 'active',
     objective: 'Survey nearby stars for transiting exoplanets',
     discoveries: [
-      'Credited with 1,028 confirmed planets by the NASA Archive',
+      'Credited with 1,031 confirmed planets by the NASA Archive',
       'Found the TOI-700 system, including a habitable-zone planet',
       'Monitoring hundreds of thousands of nearby stars',
     ],

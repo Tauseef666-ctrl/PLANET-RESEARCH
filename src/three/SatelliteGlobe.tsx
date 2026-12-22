@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useEffect } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
@@ -56,6 +56,13 @@ function OrbitRing({ satellite, radius, offset }: { satellite: Satellite; radius
     return new THREE.Line(geometry, material)
   }, [points, color])
 
+  useEffect(() => {
+    return () => {
+      line.geometry.dispose()
+      ;(line.material as THREE.Material).dispose()
+    }
+  }, [line])
+
   useFrame(({ clock }) => {
     if (!dotRef.current) return
     const t = clock.getElapsedTime() * speed + offset * 10
@@ -105,18 +112,20 @@ function Atmosphere() {
   )
 }
 
-function Satellites({ filter }: { filter?: string }) {
+function Satellites({ orbitFilter = 'All', groupFilter = 'All' }: { orbitFilter?: string; groupFilter?: string }) {
   const processed = useMemo(() => {
-    const sats = filter === 'All'
-      ? SATELLITES
-      : SATELLITES.filter((s) => s.orbitType === filter)
+    const sats = SATELLITES.filter(
+      (s) =>
+        (orbitFilter === 'All' || s.orbitType === orbitFilter) &&
+        (groupFilter === 'All' || s.group === groupFilter),
+    )
 
     return sats.map((sat, i) => ({
       satellite: sat,
       radius: orbitRadius(sat.periodMinutes || 91),
       offset: simpleHash(sat.noradId) * 0.8 + (i * 0.013) % 0.2,
     }))
-  }, [filter])
+  }, [orbitFilter, groupFilter])
 
   return (
     <>
@@ -142,7 +151,7 @@ function EarthLighting() {
   )
 }
 
-export function SatelliteGlobe({ filter }: { filter?: string }) {
+export function SatelliteGlobe({ orbitFilter, groupFilter }: { orbitFilter?: string; groupFilter?: string }) {
   return (
     <Canvas
       camera={{ position: [0, 4, 8], fov: 45 }}
@@ -153,7 +162,7 @@ export function SatelliteGlobe({ filter }: { filter?: string }) {
       <EarthLighting />
       <Atmosphere />
       <EarthSphere />
-      <Satellites filter={filter} />
+      <Satellites orbitFilter={orbitFilter} groupFilter={groupFilter} />
       <OrbitControls
         enableZoom={true}
         enablePan={false}

@@ -147,7 +147,7 @@ export function Footer() {
               © 2026 Planet Research. An independent project by Tauseef Khan.
             </p>
             <p className="text-[10.5px] text-[#6f8499]">
-              Moon counts change as new satellites are confirmed. Figures reviewed December 2026.
+              Moon counts change as new satellites are confirmed. Figures reviewed 22 December 2026.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-[11px]">

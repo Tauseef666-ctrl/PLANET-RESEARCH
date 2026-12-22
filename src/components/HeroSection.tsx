@@ -85,7 +85,7 @@ export function HeroSection() {
         >
           <span className="whitespace-nowrap"><strong className="font-semibold text-[#eef7fc]">8</strong> planets</span>
           <span className="whitespace-nowrap"><strong className="font-semibold text-[#eef7fc]">456</strong> known moons</span>
-          <span className="whitespace-nowrap"><strong className="font-semibold text-[#eef7fc]">6,476</strong> exoplanets</span>
+          <span className="whitespace-nowrap"><strong className="font-semibold text-[#eef7fc]">6,488</strong> exoplanets</span>
           <span className="whitespace-nowrap"><strong className="font-semibold text-[#eef7fc]">22</strong> missions tracked</span>
         </motion.div>
 
@@ -95,7 +95,7 @@ export function HeroSection() {
           transition={{ delay: 2.25, duration: 0.8 }}
           className="mt-2 text-[10.5px] text-[#6f8499]"
         >
-          Counts from NASA and JPL, reviewed December 2026.
+          Counts from NASA and JPL, reviewed 22 December 2026.
         </motion.p>
 
         <motion.button

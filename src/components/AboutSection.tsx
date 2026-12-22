@@ -18,7 +18,7 @@ const INCLUDED = [
   },
   {
     label: 'A living catalogue',
-    detail: '6,476 confirmed exoplanets, 456 known moons, and the small bodies in between.',
+    detail: '6,488 confirmed exoplanets, 456 known moons, and the small bodies in between.',
   },
 ]
 
@@ -102,7 +102,7 @@ export function AboutSection() {
           </dl>
           <p className="mt-4 text-[10.5px] leading-relaxed text-[#6f8499]">
             Moon counts reflect {MOONS.length} featured moons and the totals confirmed by the IAU
-            and JPL as of December 2026.
+            and JPL as of 22 December 2026.
           </p>
         </div>
       </motion.div>

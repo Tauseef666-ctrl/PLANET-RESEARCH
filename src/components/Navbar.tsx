@@ -77,7 +77,7 @@ const EXPLORE_ITEMS: NavItem[] = [
   {
     id: 'exoplanet',
     label: 'Exoplanets',
-    description: '6,476 known worlds around other stars',
+    description: '6,488 known worlds around other stars',
     sectionId: 'exoplanets',
     icon: Sparkles,
   },

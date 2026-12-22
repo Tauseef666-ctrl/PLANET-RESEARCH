@@ -56,7 +56,7 @@ function SolarSystemSection() {
           Eight worlds, one star, and a lot of space between them. Open any planet for the full guide.
         </p>
         <p className="mt-1.5 text-[11px] leading-relaxed text-[#6f8499]">
-          Moon counts reflect IAU and JPL confirmations as of December 2026. The 3D scene above tracks their real orbital periods.
+          Moon counts reflect IAU and JPL confirmations as of 22 December 2026. The 3D scene above tracks their real orbital periods.
         </p>
       </div>
 
