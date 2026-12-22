@@ -91,7 +91,7 @@ const EXPLORE_ITEMS: NavItem[] = [
   {
     id: 'satellites',
     label: 'Satellites',
-    description: 'What is flying above Earth right now',
+    description: '232-object CelesTrak snapshot — separate page',
     icon: Satellite,
   },
   {
@@ -110,18 +110,18 @@ const EXPLORE_ITEMS: NavItem[] = [
   },
 ]
 
-const MOBILE_GROUPS: { label: string; items: NavItem[] }[] = [
+const SECTION_GROUPS: { label: string; items: NavItem[] }[] = [
   {
-    label: 'The Solar System',
-    items: [DIRECT_LINKS[0], EXPLORE_ITEMS[0], EXPLORE_ITEMS[1], EXPLORE_ITEMS[2], EXPLORE_ITEMS[3]],
+    label: 'Worlds',
+    items: [DIRECT_LINKS[0], EXPLORE_ITEMS[4], EXPLORE_ITEMS[0], EXPLORE_ITEMS[1], EXPLORE_ITEMS[2]],
   },
   {
-    label: 'Missions & numbers',
-    items: [DIRECT_LINKS[1], DIRECT_LINKS[2], DIRECT_LINKS[3], EXPLORE_ITEMS[4]],
+    label: 'Missions & data',
+    items: [DIRECT_LINKS[1], DIRECT_LINKS[2], DIRECT_LINKS[3]],
   },
   {
-    label: 'The project',
-    items: [EXPLORE_ITEMS[5]],
+    label: 'More',
+    items: [EXPLORE_ITEMS[3], EXPLORE_ITEMS[5]],
   },
 ]
 
@@ -330,19 +330,7 @@ export function Navbar() {
               </span>
             </button>
 
-            <div className="hidden items-center gap-0.5 md:flex">
-              {DIRECT_LINKS.slice(0, 1).map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item)}
-                  aria-current={isActive(item) ? 'page' : undefined}
-                  className="rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/[0.05] hover:text-white"
-                  style={{ color: isActive(item) ? '#00d4ff' : '#a9b8c8' }}
-                >
-                  {item.label}
-                </button>
-              ))}
-
+            <div className="hidden items-center gap-3 md:flex">
               <button
                 onClick={() => {
                   sounds.play('click')
@@ -357,24 +345,15 @@ export function Navbar() {
                   background: exploreOpen ? 'rgba(0, 212, 255, 0.07)' : 'transparent',
                 }}
               >
-                Explore
+                Explore all sections
                 <ChevronDown
                   size={14}
                   className={`transition-transform duration-200 ${exploreOpen ? 'rotate-180' : ''}`}
                 />
               </button>
-
-              {DIRECT_LINKS.slice(1).map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item)}
-                  aria-current={isActive(item) ? 'page' : undefined}
-                  className="rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/[0.05] hover:text-white"
-                  style={{ color: isActive(item) ? '#00d4ff' : '#a9b8c8' }}
-                >
-                  {item.label}
-                </button>
-              ))}
+              <span className="hidden text-[11px] text-[#6f8499] lg:inline">
+                Everything is on the home page
+              </span>
             </div>
 
             <div className="flex items-center gap-0.5 sm:gap-1">
@@ -465,7 +444,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-1/2 top-[60px] z-50 hidden w-[620px] -translate-x-1/2 overflow-hidden rounded-2xl md:block"
+              className="absolute left-1/2 top-[60px] z-50 hidden max-h-[calc(100vh-88px)] w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-2xl md:block"
               style={{
                 background: 'linear-gradient(160deg, rgba(7, 12, 26, 0.98), rgba(4, 7, 18, 0.98))',
                 border: '1px solid rgba(0, 212, 255, 0.16)',
@@ -474,31 +453,25 @@ export function Navbar() {
                 WebkitBackdropFilter: 'blur(24px)',
               }}
             >
-              <div className="grid grid-cols-[1.15fr_0.85fr] gap-2 p-4">
-                <div>
-                  <p className="px-3 pb-1.5 pt-1 text-[10px] font-medium tracking-[0.12em] text-[#6f8499]">
-                    Worlds
-                  </p>
-                  {EXPLORE_ITEMS.slice(0, 3).map((item) => (
-                    <ExploreItem key={item.id} item={item} active={isActive(item)} onClick={() => handleNavClick(item)} />
-                  ))}
-                </div>
-                <div className="border-l border-white/[0.05] pl-2">
-                  <p className="px-3 pb-1.5 pt-1 text-[10px] font-medium tracking-[0.12em] text-[#6f8499]">
-                    Keep looking
-                  </p>
-                  {EXPLORE_ITEMS.slice(3).map((item) => (
-                    <ExploreItem key={item.id} item={item} active={isActive(item)} onClick={() => handleNavClick(item)} />
-                  ))}
-                  <div className="mx-3 mt-3 rounded-xl border border-[#00d4ff]/10 bg-[#00d4ff]/[0.04] p-3">
-                    <p className="text-[11px] leading-relaxed text-[#8ea1b5]">
-                      New to the atlas? Start with the eight planets, then follow a mission outward.
+              <div className="border-b border-white/[0.06] px-5 py-3.5">
+                <p className="text-[12px] leading-relaxed text-[#a9b8c8]">
+                  Every section is on the home page — scroll to explore, or jump to one below.
+                </p>
+              </div>
+              <div className="grid grid-cols-[1.1fr_1fr_0.85fr] gap-4 p-4">
+                {SECTION_GROUPS.map((group, index) => (
+                  <div key={group.label} className={index > 0 ? 'border-l border-white/[0.05] pl-3' : undefined}>
+                    <p className="px-3 pb-1.5 pt-1 text-[10px] font-medium tracking-[0.12em] text-[#6f8499]">
+                      {group.label}
                     </p>
+                    {group.items.map((item) => (
+                      <ExploreItem key={item.id} item={item} active={isActive(item)} onClick={() => handleNavClick(item)} />
+                    ))}
                   </div>
-                </div>
+                ))}
               </div>
               <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-[11px] text-[#7e91a6]">
-                <span>Data reviewed December 2026</span>
+                <span>Satellites opens as its own page</span>
                 <span className="flex items-center gap-1.5">
                   <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-[#a9b8c8]">
                     Esc
@@ -638,7 +611,10 @@ export function Navbar() {
               </div>
 
               <div className="px-5 pb-12 pt-5">
-                {MOBILE_GROUPS.map((group) => (
+                <p className="mb-5 px-3 text-[11px] leading-relaxed text-[#8ea1b5]">
+                  Every section is on the home page — scroll to explore, or jump to one below.
+                </p>
+                {SECTION_GROUPS.map((group) => (
                   <div key={group.label} className="mb-6">
                     <p className="mb-2 px-3 text-[10px] font-medium tracking-[0.12em] text-[#6f8499]">
                       {group.label}
@@ -717,7 +693,7 @@ export function Navbar() {
                 </div>
 
                 <p className="mt-6 px-3 text-[10px] leading-relaxed text-[#6f8499]">
-                  An independent atlas of the Solar System. Data reviewed December 2026.
+                  An independent atlas of the Solar System. Data reviewed 22 December 2026.
                 </p>
               </div>
             </motion.div>
