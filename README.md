@@ -2,16 +2,16 @@
 
 # 🌍 PLANET-RESEARCH
 
-**An immersive 3D space exploration and research platform**
+**An interactive 3D atlas of the Solar System — planets, moons, exoplanets, NASA missions, and satellites.**
 
-Explore the Solar System, exoplanets, asteroids, and moons through a cinematic,
-mission-control-inspired interface — powered by React, Three.js, and TypeScript.
+Built with React, Three.js, and TypeScript. No backend, no accounts, and no runtime API keys —
+everything runs in the browser from a static build.
 
-[**🌐 Live Demo**](https://planet-research.vercel.app/) ·
-[**📖 Documentation**](#-features) ·
-[**🐛 Report a Bug**](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/new/choose)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-00d4ff?style=for-the-badge&logo=vercel&logoColor=black)](https://planet-research.vercel.app/)
+[![Run Locally](https://img.shields.io/badge/Run_Locally-111827?style=for-the-badge&logo=gnubash&logoColor=white)](#quickstart)
+[![Report a Bug](https://img.shields.io/badge/Report_a_Bug-dc2626?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/new/choose)
 
----
+![PLANET-RESEARCH home page — 3D solar system hero](docs/assets/demo.png)
 
 [![Vercel Deployment](https://img.shields.io/badge/deployment-Vercel-000000?logo=vercel&logoColor=white)](https://planet-research.vercel.app/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -21,6 +21,18 @@ mission-control-inspired interface — powered by React, Three.js, and TypeScrip
 [![License](https://img.shields.io/badge/license-MIT-4caf50)](#-license)
 
 </div>
+
+---
+
+## 🎯 Who it's for
+
+- **Curious sky-watchers** who want to zoom around the Solar System instead of scrolling a fact sheet.
+- **Students and teachers** who need reviewed counts and a clear source trail for planets, moons, and exoplanets.
+- **Space enthusiasts** who want to browse NASA/ESA mission milestones and a bundled satellite snapshot in one place.
+- **Frontend developers** learning React Three Fiber, Three.js, and data visualization from a real, MIT-licensed app.
+
+If this helped you explore, teach, or learn something new, consider
+[**giving the repo a star ⭐**](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH) — it helps other people find it.
 
 ---
 
@@ -88,6 +100,19 @@ geometry tessellation, particles, and device pixel ratio.
 ---
 
 ## 🚀 Getting Started
+
+<a id="quickstart"></a>
+
+### ⚡ 60-second quickstart
+
+```bash
+git clone https://github.com/Tauseef666-ctrl/PLANET-RESEARCH.git
+cd PLANET-RESEARCH
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) — that's it. Requires Node.js ≥ 18.
 
 ### Prerequisites
 
@@ -221,6 +246,24 @@ Every push to `main` triggers an automatic production deployment.
 npm run build
 # host the dist/ folder anywhere
 ```
+
+### Social preview
+
+`docs/assets/social-preview.png` is a 1280×640 banner derived from the app logo and shared
+design tokens. Upload it manually under **GitHub → Settings → Social preview** — GitHub's
+API does not provide a way to set it programmatically.
+
+---
+
+## 🗺 Roadmap
+
+- [x] 3D solar system, moon explorer, exoplanet and asteroid catalogs, mission control, and research dashboard
+- [x] Satellite snapshot page with orbit/group filters and full detail cards (manual CelesTrak snapshot)
+- [x] Reviewed aggregate counts with sources and review dates in the Data hub
+- [ ] Expand the interactive exoplanet and asteroid catalogs beyond curated samples
+- [ ] Add automated dataset tests and visual regression checks to CI
+- [ ] Address the open dependency-audit advisories reported by CI
+- [ ] Grow community contributions — see [Good First Issues](./docs/GOOD_FIRST_ISSUES.md)
 
 ---
 

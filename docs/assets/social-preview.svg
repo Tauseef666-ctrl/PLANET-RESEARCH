@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="55%" stop-color="#060a18"/>
+      <stop offset="100%" stop-color="#081426"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.45" r="0.55">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#00a8d6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="34%" cy="27%" r="78%">
+      <stop offset="0%" stop-color="#e2fcff"/>
+      <stop offset="24%" stop-color="#82ecff"/>
+      <stop offset="52%" stop-color="#20b9df"/>
+      <stop offset="78%" stop-color="#087396"/>
+      <stop offset="100%" stop-color="#043446"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="72%" cy="78%" r="70%">
+      <stop offset="0%" stop-color="#021019" stop-opacity="0.72"/>
+      <stop offset="62%" stop-color="#021019" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#021019" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="logoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#00a8d6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="6" y1="33" x2="58" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a5d78"/>
+      <stop offset="24%" stop-color="#7fe9ff"/>
+      <stop offset="50%" stop-color="#2ed7f7"/>
+      <stop offset="76%" stop-color="#b9f6ff"/>
+      <stop offset="100%" stop-color="#0a5d78"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="96" y1="0" x2="1184" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- Deterministic star field -->
+  <g fill="#cfeaff">
+    <circle cx="720" cy="78" r="1.4" opacity="0.55"/>
+    <circle cx="884" cy="132" r="1.1" opacity="0.4"/>
+    <circle cx="1024" cy="72" r="1.6" opacity="0.5"/>
+    <circle cx="1152" cy="188" r="1.2" opacity="0.45"/>
+    <circle cx="1190" cy="92" r="1.8" opacity="0.35"/>
+    <circle cx="792" cy="238" r="1.2" opacity="0.35"/>
+    <circle cx="1096" cy="286" r="1.5" opacity="0.3"/>
+    <circle cx="968" cy="58" r="1" opacity="0.5"/>
+    <circle cx="1232" cy="352" r="1.3" opacity="0.3"/>
+    <circle cx="760" cy="360" r="1" opacity="0.3"/>
+    <circle cx="640" cy="116" r="1.1" opacity="0.35"/>
+    <circle cx="1140" cy="510" r="1.3" opacity="0.25"/>
+    <circle cx="886" cy="566" r="1.1" opacity="0.3"/>
+    <circle cx="1218" cy="566" r="1.5" opacity="0.25"/>
+  </g>
+
+  <!-- Faint orbital arcs -->
+  <g fill="none" stroke="#00d4ff" stroke-opacity="0.1">
+    <ellipse cx="1010" cy="330" rx="300" ry="104" transform="rotate(-14 1010 330)"/>
+    <ellipse cx="1010" cy="330" rx="400" ry="146" transform="rotate(-14 1010 330)"/>
+    <ellipse cx="1010" cy="330" rx="500" ry="188" transform="rotate(-14 1010 330)"/>
+  </g>
+
+  <!-- Project mark: the same ringed world as the app logo (public/favicon.svg) -->
+  <g transform="translate(96 128) scale(4)">
+    <circle cx="32" cy="33" r="30" fill="url(#logoGlow)"/>
+    <g transform="rotate(-16 32 33)">
+      <path d="M 6 33 Q 32 18 58 33" stroke="url(#ring)" stroke-width="2.2" stroke-linecap="round" opacity="0.5" fill="none"/>
+    </g>
+    <circle cx="32" cy="33" r="14.5" fill="url(#planet)"/>
+    <circle cx="32" cy="33" r="14.5" fill="url(#shade)"/>
+    <ellipse cx="26" cy="26.5" rx="6.2" ry="3.4" transform="rotate(-32 26 26.5)" fill="#e9fdff" opacity="0.22"/>
+    <g transform="rotate(-16 32 33)">
+      <path d="M 6 33 Q 32 48 58 33" stroke="url(#ring)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M 8.5 34.4 Q 32 45.5 55.5 34.4" stroke="#d9fbff" stroke-width="0.55" stroke-linecap="round" opacity="0.45" fill="none"/>
+    </g>
+    <circle cx="52.5" cy="14.5" r="2.1" fill="#c9f8ff"/>
+    <circle cx="52.5" cy="14.5" r="4.2" stroke="#00d4ff" stroke-width="0.7" opacity="0.28" fill="none"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="384" y="212" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="62" font-weight="700" letter-spacing="5" fill="#eef7fc">PLANET <tspan fill="#00d4ff">RESEARCH</tspan></text>
+  <text x="388" y="250" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16" letter-spacing="7" fill="#7e91a6">A FIELD GUIDE TO SPACE</text>
+
+  <line x1="96" y1="392" x2="1184" y2="392" stroke="url(#rule)" stroke-width="1.5"/>
+
+  <!-- Value prop -->
+  <text x="96" y="470" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="48" font-weight="700" fill="#eef7fc">The universe, <tspan fill="#00d4ff">up close.</tspan></text>
+  <text x="98" y="520" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="22" fill="#a9b8c8">Interactive 3D solar system · exoplanets · NASA missions · satellites</text>
+  <text x="98" y="574" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="20" fill="#00d4ff">planet-research.vercel.app</text>
+  <text x="1184" y="574" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="15" fill="#6f8499">Data reviewed 22 December 2026</text>
+</svg>
