@@ -9,6 +9,7 @@ import { useStore } from '../store/useStore'
 
 export function Scene() {
   const quality = useStore((s) => s.quality)
+  const reducedMotion = useStore((s) => s.reducedMotion)
 
   return (
     <Canvas
@@ -32,7 +33,7 @@ export function Scene() {
         <Stars count={quality === 'low' ? 2000 : quality === 'medium' ? 4000 : 8000} quality={quality} />
         <SolarSystem />
         <ConstellationMode />
-        <ShootingStars />
+        {!reducedMotion && <ShootingStars />}
       </Suspense>
 
       <OrbitControls
@@ -41,7 +42,7 @@ export function Scene() {
         enableRotate={true}
         minDistance={10}
         maxDistance={150}
-        autoRotate
+        autoRotate={!reducedMotion}
         autoRotateSpeed={0.3}
         maxPolarAngle={Math.PI * 0.85}
         minPolarAngle={Math.PI * 0.15}
