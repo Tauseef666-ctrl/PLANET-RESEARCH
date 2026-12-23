@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useStore } from '../store/useStore'
 
 interface Props {
   children: React.ReactNode
@@ -19,7 +20,17 @@ const directionOffsets = {
 export function SectionReveal({ children, className = '', delay = 0, direction = 'up' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
+  const prefersReduced = useReducedMotion()
+  const reducedMotion = useStore((s) => s.reducedMotion) || Boolean(prefersReduced)
   const offset = directionOffsets[direction]
+
+  if (reducedMotion) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    )
+  }
 
   return (
     <motion.div
@@ -37,6 +48,16 @@ export function SectionReveal({ children, className = '', delay = 0, direction =
 export function StaggerContainer({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
+  const prefersReduced = useReducedMotion()
+  const reducedMotion = useStore((s) => s.reducedMotion) || Boolean(prefersReduced)
+
+  if (reducedMotion) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    )
+  }
 
   return (
     <motion.div
@@ -55,6 +76,13 @@ export function StaggerContainer({ children, className = '' }: { children: React
 }
 
 export function StaggerItem({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const prefersReduced = useReducedMotion()
+  const reducedMotion = useStore((s) => s.reducedMotion) || Boolean(prefersReduced)
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>
+  }
+
   return (
     <motion.div
       variants={{

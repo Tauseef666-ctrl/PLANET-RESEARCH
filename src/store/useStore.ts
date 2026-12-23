@@ -74,7 +74,13 @@ export const useStore = create<SpaceStore>((set) => ({
   isNavigating: false,
   setIsNavigating: (isNavigating) => set({ isNavigating }),
 
-  reducedMotion: localStorage.getItem('space-reduced-motion') === 'true',
+  reducedMotion: (() => {
+    const stored = typeof window !== 'undefined' ? localStorage.getItem('space-reduced-motion') : null
+    if (stored !== null) return stored === 'true'
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  })(),
   toggleReducedMotion: () => set((state) => {
     const next = !state.reducedMotion
     localStorage.setItem('space-reduced-motion', String(next))
