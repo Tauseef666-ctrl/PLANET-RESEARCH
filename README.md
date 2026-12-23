@@ -164,57 +164,101 @@ npm run preview    # serve the production build locally
 
 ```
 PLANET-RESEARCH/
-├── public/                 # Static assets (favicon, etc.)
+├── .github/                    # GitHub templates & workflows
+│   ├── ISSUE_TEMPLATE/         # Issue templates
+│   ├── workflows/              # CI workflows
+│   └── PULL_REQUEST_TEMPLATE.md # PR template
+├── docs/                       # Project documentation & assets
+│   ├── assets/                 # Demo and social preview images
+│   └── GOOD_FIRST_ISSUES.md    # Beginner contribution guide
+├── public/                     # Static assets
+│   └── favicon.svg             # Site favicon
+├── scripts/                    # Utility scripts
+│   └── fetch-satellites.mjs    # Satellite data fetching script
 ├── src/
-│   ├── assets/             # Bundled same-origin images & textures
+│   ├── assets/                 # Bundled same-origin images & textures
 │   │   ├── body/               # Planet/moon/asteroid photos (40 files)
 │   │   └── moon/               # Compressed moon globe textures (12 files)
-│   ├── components/         # UI components
-│   │   ├── Navbar.tsx          # Navigation & settings (mission-control menu)
-│   │   ├── LoadingScreen.tsx   # Boot sequence animation
+│   ├── components/             # UI components
+│   │   ├── AboutSection.tsx    # About section
+│   │   ├── AsteroidSection.tsx # Asteroid explorer
+│   │   ├── BackToTop.tsx       # Back-to-top button
+│   │   ├── BodyThumb.tsx       # Celestial body thumbnails
+│   │   ├── DataHub.tsx         # Data hub
+│   │   ├── ExoplanetGlobe.tsx  # Exoplanet globe
+│   │   ├── ExoplanetSection.tsx # Exoplanet database
+│   │   ├── Footer.tsx          # Footer
 │   │   ├── HeroSection.tsx     # Landing hero
-│   │   ├── SearchPanel.tsx     # Global fuzzy search modal
-│   │   ├── PlanetPanel.tsx     # Planet detail sidebar
-│   │   ├── PlanetExplorer.tsx  # Planet explorer
+│   │   ├── KeyboardShortcuts.tsx # Keyboard shortcuts
+│   │   ├── LoadingScreen.tsx   # Boot sequence animation
+│   │   ├── MissionsSection.tsx # Mission control
+│   │   ├── MoonSection.tsx     # Moon explorer
+│   │   ├── Navbar.tsx          # Navigation & settings
 │   │   ├── PlanetCompare.tsx   # Planet comparison view
-│   │   ├── ExoplanetSection.tsx   # Exoplanet database
-│   │   ├── MissionsSection.tsx   # Mission control
-│   │   ├── MoonSection.tsx       # Moon explorer
-│   │   ├── AsteroidSection.tsx   # Asteroid explorer
-│   │   ├── ResearchDashboard.tsx # Data visualization
-│   │   ├── SpaceMap.tsx          # Interstellar map
-│   │   └── Footer.tsx            # Footer
-│   ├── three/              # 3D components (React Three Fiber)
-│   │   ├── SolarSystem.tsx     # Solar system layout
-│   │   ├── Scene.tsx           # Main Canvas scene
+│   │   ├── PlanetExplorer.tsx  # Planet explorer
+│   │   ├── PlanetLogo.tsx      # Planet logo
+│   │   ├── PlanetPanel.tsx     # Planet detail sidebar
+│   │   ├── QuickNav.tsx        # Quick navigation
+│   │   ├── ResearchSection.tsx # Research section
+│   │   ├── SatellitesPage.tsx  # Satellites page
+│   │   ├── SearchPanel.tsx     # Global fuzzy search modal
+│   │   ├── SectionReveal.tsx   # Section reveal effects
+│   │   ├── ShimmerFallback.tsx # Shimmer loading fallback
+│   │   ├── SoundToggle.tsx     # UI sound toggle
+│   │   └── SpaceMap.tsx        # Interstellar map
+│   ├── three/                  # 3D components (React Three Fiber)
+│   │   ├── Constellations.tsx  # Constellation rendering
+│   │   ├── Moon.tsx            # Moon mesh
 │   │   ├── Planet.tsx          # Orbiting planet
 │   │   ├── PlanetGlobe.tsx     # 3D planet/moon explorer view
 │   │   ├── PlanetTextures.ts   # Texture loading & procedural fallbacks
-│   │   ├── Sun.tsx             # Sun (real photosphere + corona)
-│   │   ├── Moon.tsx            # Moon mesh
+│   │   ├── SatelliteGlobe.tsx  # 3D satellite globe
+│   │   ├── Scene.tsx           # Main Canvas scene
+│   │   ├── ShootingStars.tsx   # Shooting star effects
+│   │   ├── SolarSystem.tsx     # Solar system layout
 │   │   ├── Stars.tsx           # Star field
-│   │   └── ...                 # Supporting 3D effects
-│   ├── data/               # Static datasets & bundled texture modules
-│   │   ├── planets.ts      # Planet data
-│   │   ├── exoplanets.ts   # Exoplanet data
-│   │   ├── missions.ts     # Mission data
-│   │   ├── moons.ts        # Moon data
-│   │   ├── planetTextures.ts   # Planet texture config & fallbacks
+│   │   └── Sun.tsx             # Sun (photosphere + corona)
+│   ├── data/                   # Static datasets & bundled texture modules
 │   │   ├── bodyAssets.ts       # Bundled celestial-body image map
 │   │   ├── bodyImages.ts       # Planet/moon/asteroid photo references
-│   │   ├── moonTextureData.ts  # Moon textures (base64, crash-safe)
+│   │   ├── exoplanets.ts       # Exoplanet data
+│   │   ├── missions.ts         # Mission data
+│   │   ├── moons.ts            # Moon data
+│   │   ├── moonTextureData.ts  # Moon textures (base64)
+│   │   ├── planets.ts          # Planet data
+│   │   ├── planetTextures.ts   # Planet texture config & fallbacks
+│   │   ├── satelliteOperators.ts # Satellite operator data
+│   │   ├── satellites.generated.json # Generated satellite data
+│   │   ├── satellites.ts       # Satellite data
 │   │   └── sunTexture.ts       # Sun photosphere (base64)
 │   ├── store/
-│   │   └── useStore.ts     # Zustand global state
+│   │   └── useStore.ts         # Zustand global state
 │   ├── utils/
-│   │   └── sounds.ts       # UI sound utilities
-│   ├── App.tsx             # Main application shell
-│   ├── main.tsx            # Entry point
-│   └── index.css           # Global styles
-├── vercel.json            # Vercel deployment config
-├── vite.config.ts         # Vite configuration
-├── tsconfig.json          # TypeScript configuration
-└── eslint.config.js       # ESLint flat configuration
+│   │   └── sounds.ts           # UI sound utilities
+│   ├── App.tsx                 # Main application shell
+│   ├── index.css               # Global styles
+│   ├── main.tsx                # Entry point
+│   └── vite-env.d.ts           # Vite type declarations
+├── .editorconfig               # Editor configuration
+├── .gitignore                  # Git ignore rules
+├── .nvmrc                      # Node.js version
+├── CHANGELOG.md                # Version history
+├── CODE_OF_CONDUCT.md          # Community guidelines
+├── CONTRIBUTING.md             # Contribution guidelines
+├── eslint.config.js            # ESLint configuration
+├── index.html                  # HTML entry point
+├── LICENSE                     # Project license
+├── package.json                # Project dependencies & scripts
+├── package-lock.json           # Dependency lockfile
+├── PRODUCT.md                  # Product documentation
+├── postcss.config.js           # PostCSS configuration
+├── README.md                   # Project documentation
+├── SECURITY.md                 # Security policy
+├── tailwind.config.js          # Tailwind CSS configuration
+├── tsconfig.json               # TypeScript configuration
+├── vercel.json                 # Vercel deployment config
+└── vite.config.ts              # Vite configuration
+
 ```
 
 ---
