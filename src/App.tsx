@@ -1,4 +1,5 @@
 import { useEffect, useCallback, Suspense, lazy } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { useStore } from './store/useStore'
 import { Scene } from './three/Scene'
 import { LoadingScreen } from './components/LoadingScreen'
@@ -157,7 +158,11 @@ function SectionDivider() {
 }
 
 export default function App() {
-  const { activeView } = useStore()
+  const { activeView, reducedMotion } = useStore()
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('reduced-motion', reducedMotion)
+  }, [reducedMotion])
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -200,6 +205,7 @@ export default function App() {
   const selectedExoplanetData = selectedExoplanet ? SAMPLE_EXOPLANETS.find((e) => e.pl_name === selectedExoplanet) : null
 
   return (
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
     <div className="relative min-h-screen" style={{ background: '#050510' }}>
       <LoadingScreen />
       <Scene />
@@ -312,5 +318,6 @@ export default function App() {
         </div>
       </div>
     </div>
+    </MotionConfig>
   )
 }

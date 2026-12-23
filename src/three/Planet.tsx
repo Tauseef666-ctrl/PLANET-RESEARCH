@@ -38,6 +38,7 @@ export function Planet({ data, onClick }: PlanetProps) {
   const labelRef = useRef<HTMLDivElement>(null!)
   const [hovered, setHovered] = useState(false)
   const selectedPlanet = useStore((s) => s.selectedPlanet)
+  const reducedMotion = useStore((s) => s.reducedMotion)
   const isSelected = selectedPlanet === data.id
 
   const planetSize = data.size * 0.38
@@ -73,21 +74,27 @@ export function Planet({ data, onClick }: PlanetProps) {
 
   useFrame((state) => {
     const t = state.clock.elapsedTime
-    if (meshRef.current) {
-      meshRef.current.rotation.y += data.rotationSpeed * 0.1
-    }
-    if (cloudsRef.current && data.id === 'earth') {
-      cloudsRef.current.rotation.y += data.rotationSpeed * 0.12
-    }
-    if (orbitRef.current) {
-      orbitRef.current.rotation.y = t * data.orbitSpeed * 0.1
+    if (!reducedMotion) {
+      if (meshRef.current) {
+        meshRef.current.rotation.y += data.rotationSpeed * 0.1
+      }
+      if (cloudsRef.current && data.id === 'earth') {
+        cloudsRef.current.rotation.y += data.rotationSpeed * 0.12
+      }
+      if (orbitRef.current) {
+        orbitRef.current.rotation.y = t * data.orbitSpeed * 0.1
+      }
     }
     if (groupRef.current) {
       const targetScale = hovered || isSelected ? 1.3 : 1
-      groupRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08)
+      if (reducedMotion) {
+        groupRef.current.scale.setScalar(targetScale)
+      } else {
+        groupRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08)
+      }
     }
     if (glowRef.current && (hovered || isSelected)) {
-      const pulse = 1 + Math.sin(t * 3) * 0.05
+      const pulse = reducedMotion ? 1 : 1 + Math.sin(t * 3) * 0.05
       glowRef.current.scale.setScalar(pulse)
     }
   })

@@ -4,13 +4,13 @@ import { useStore } from '../store/useStore'
 import { sounds } from '../utils/sounds'
 
 export function HeroSection() {
-  const { setSearchOpen } = useStore()
+  const { setSearchOpen, reducedMotion } = useStore()
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId)
     if (!el) return
     const y = el.getBoundingClientRect().top + window.scrollY - 96
-    window.scrollTo({ top: y, behavior: 'smooth' })
+    window.scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' })
   }
 
   return (
@@ -157,7 +157,7 @@ export function HeroSection() {
         aria-label="Scroll to the Solar System"
       >
         <span>SCROLL</span>
-        <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
+        <motion.span animate={reducedMotion ? undefined : { y: [0, 4, 0] }} transition={reducedMotion ? undefined : { repeat: Infinity, duration: 2 }}>
           <ChevronDown size={16} />
         </motion.span>
       </motion.button>

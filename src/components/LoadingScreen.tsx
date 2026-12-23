@@ -13,11 +13,18 @@ const BOOT_SEQUENCE = [
 ]
 
 export function LoadingScreen() {
-  const { isLoading, setIsLoading, loadProgress, setLoadProgress } = useStore()
+  const { isLoading, setIsLoading, loadProgress, setLoadProgress, reducedMotion } = useStore()
   const [completedSteps, setCompletedSteps] = useState<string[]>([])
 
   useEffect(() => {
     if (!isLoading) return
+
+    if (reducedMotion) {
+      setCompletedSteps(BOOT_SEQUENCE)
+      setLoadProgress(100)
+      setIsLoading(false)
+      return
+    }
 
     let step = 0
     const interval = setInterval(() => {
@@ -32,7 +39,7 @@ export function LoadingScreen() {
     }, 400)
 
     return () => clearInterval(interval)
-  }, [isLoading, setIsLoading, setLoadProgress])
+  }, [isLoading, setIsLoading, setLoadProgress, reducedMotion])
 
   return (
     <AnimatePresence>
@@ -40,7 +47,7 @@ export function LoadingScreen() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: 'easeInOut' }}
+          transition={{ duration: reducedMotion ? 0 : 1.2, ease: 'easeInOut' }}
           className="fixed inset-0 z-[9999] flex items-center justify-center"
           style={{ background: '#050510' }}
         >
