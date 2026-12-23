@@ -153,8 +153,9 @@ npm run preview    # serve the production build locally
 | `npm run preview`     | Preview the production build                  |
 | `npm run lint`        | Run ESLint on the codebase                    |
 | `npm run lint:fix`    | Run ESLint with autofix                       |
+| `npm test`           | Run dataset integrity tests (`node --test`)   |
 | `npm run typecheck`   | Type-check without emitting                    |
-| `npm run check`       | Full quality gate: typecheck + lint + build   |
+| `npm run check`       | Full quality gate: test + typecheck + lint + build |
 | `npm run fetch:satellites` | Refresh the bundled CelesTrak satellite snapshot (manual, network required) |
 | `npm run clean`       | Remove the `dist/` output directory           |
 
@@ -175,6 +176,8 @@ PLANET-RESEARCH/
 │   └── favicon.svg             # Site favicon
 ├── scripts/                    # Utility scripts
 │   └── fetch-satellites.mjs    # Satellite data fetching script
+├── tests/                      # Node built-in test runner checks
+│   └── datasets.test.mjs       # Dataset integrity tests
 ├── src/
 │   ├── assets/                 # Bundled same-origin images & textures
 │   │   ├── body/               # Planet/moon/asteroid photos (40 files)
