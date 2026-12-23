@@ -7,11 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Dataset integrity tests using Node's built-in test runner, wired into the quality gate and CI (#3)
+- Reduced-motion support across the UI and 3D scene, initialized from the system preference (#4)
+
+### Changed
+
+- Refreshed README project structure, quickstart, roadmap, and contributor assets (#2)
+
 ### Fixed
 
-- Make the planet quick navigation, satellite filters, and search controls easier to identify and use with a keyboard. (#6)
+- Made the planet quick navigation, satellite filters, and search controls easier to identify and use with a keyboard (#6)
 
-## [1.0.0] - 2026-08-30
+## [1.0.0] - 2026-12-23
 
 ### Added
 
@@ -22,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Asteroid explorer with orbital and physical data
 - Mission Control (past, active, and future missions)
 - Research dashboard with animated counters and visualizations
+- Satellites page with a 232-object CelesTrak snapshot, orbit/group filters, search, detail cards, and a 3D orbital illustration
+- Side-by-side section navigation in the top bar
 - Global fuzzy search with keyboard navigation (`Ctrl/⌘ + K`)
 - Graphics quality profiles (Ultra / High / Medium / Low)
 - Sound effects with toggle control
@@ -38,8 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refreshed research and mission data for December 2026, including the 9 December 2026 BepiColombo MPO/Mio separation and reviewed aggregate counts with cited sources
+- Replaced the top navigation dropdown with all section links side by side
 - Procedural texture generator now backs every body with deterministic fallbacks
 - Planet/moon explorer camera defaults zoomed out; on-screen zoom controls wired
 - Project tooling: ESLint flat config, CI workflow, contribution docs
+
+### Removed
+
+- Scheduled satellite auto-update workflow and its `ci/satellite-data-refresh` branch; the snapshot is now refreshed manually with `npm run fetch:satellites`
 
 [1.0.0]: https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/releases/tag/v1.0.0
