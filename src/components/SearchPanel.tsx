@@ -135,12 +135,18 @@ export function SearchPanel() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
+                aria-label="Search the Universe"
                 placeholder="Search the Universe..."
-                className="flex-1 bg-transparent outline-none text-white text-lg placeholder-gray-500"
+                className="min-w-0 flex-1 rounded bg-transparent text-white text-lg placeholder-gray-500 focus-visible:outline-cyan-300"
                 style={{ fontFamily: '"Space Grotesk", sans-serif' }}
               />
-              <button onClick={() => setSearchOpen(false)} className="p-1 hover:bg-white/5 rounded">
-                <X size={16} color="#667788" />
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="flex size-8 shrink-0 items-center justify-center rounded hover:bg-white/5 focus-visible:outline-cyan-300"
+              >
+                <X size={16} color="#667788" aria-hidden="true" />
               </button>
             </div>
 
