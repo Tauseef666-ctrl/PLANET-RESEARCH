@@ -369,7 +369,7 @@ export function SatellitesPage() {
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#7e91a6] transition-colors hover:text-[#e8f0f8]"
+                  className="absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded text-[#7e91a6] transition-colors hover:text-[#e8f0f8] focus-visible:outline-cyan-300"
                 >
                   <X size={13} />
                 </button>
@@ -389,7 +389,7 @@ export function SatellitesPage() {
                       type="button"
                       onClick={() => setActiveOrbit(f)}
                       aria-pressed={isActive}
-                      className="rounded-lg px-3 py-1.5 text-[11px] transition-all"
+                      className="min-h-8 rounded-lg px-3 py-1.5 text-[11px] transition-all focus-visible:outline-cyan-300"
                       style={{
                         background: isActive ? `${fColor}12` : 'rgba(255,255,255,0.02)',
                         border: `1px solid ${isActive ? `${fColor}30` : 'rgba(255,255,255,0.06)'}`,
@@ -421,7 +421,7 @@ export function SatellitesPage() {
                       type="button"
                       onClick={() => setActiveGroup(g)}
                       aria-pressed={isActive}
-                      className="rounded-lg px-3 py-1.5 text-[11px] transition-all"
+                      className="min-h-8 rounded-lg px-3 py-1.5 text-[11px] transition-all focus-visible:outline-cyan-300"
                       style={{
                         background: isActive ? 'rgba(0, 212, 255, 0.1)' : 'rgba(255,255,255,0.02)',
                         border: `1px solid ${isActive ? 'rgba(0, 212, 255, 0.3)' : 'rgba(255,255,255,0.06)'}`,

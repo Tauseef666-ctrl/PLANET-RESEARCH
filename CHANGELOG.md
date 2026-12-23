@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Make the planet quick navigation, satellite filters, and search controls easier to identify and use with a keyboard. (#6)
+
 ## [1.0.0] - 2026-08-30
 
 ### Added
