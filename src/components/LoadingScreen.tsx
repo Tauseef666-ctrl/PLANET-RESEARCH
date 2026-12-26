@@ -1,45 +1,53 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useStore } from '../store/useStore'
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useStore } from "../store/useStore";
 
 const BOOT_SEQUENCE = [
-  'Loading the star catalogue...',
-  'Placing the planets in orbit...',
-  'Loading moons and mission records...',
-  'Preparing the 3D scene...',
-  'Calibrating the camera...',
-  'Rendering the cosmos...',
-  'Almost ready...',
-]
+  "Loading the star catalogue...",
+  "Placing the planets in orbit...",
+  "Loading moons and mission records...",
+  "Preparing the 3D scene...",
+  "Calibrating the camera...",
+  "Rendering the cosmos...",
+  "Almost ready...",
+];
 
 export function LoadingScreen() {
-  const { isLoading, setIsLoading, loadProgress, setLoadProgress, reducedMotion } = useStore()
-  const [completedSteps, setCompletedSteps] = useState<string[]>([])
+  const {
+    isLoading,
+    setIsLoading,
+    loadProgress,
+    setLoadProgress,
+    reducedMotion,
+  } = useStore();
+  const [completedSteps, setCompletedSteps] = useState<string[]>([]);
 
   useEffect(() => {
-    if (!isLoading) return
+    if (!isLoading) return;
 
     if (reducedMotion) {
-      setCompletedSteps(BOOT_SEQUENCE)
-      setLoadProgress(100)
-      setIsLoading(false)
-      return
+      setCompletedSteps(BOOT_SEQUENCE);
+      setLoadProgress(100);
+      setIsLoading(false);
+      return;
     }
 
-    let step = 0
+    let step = 0;
     const interval = setInterval(() => {
       if (step < BOOT_SEQUENCE.length) {
-        setCompletedSteps((steps) => [...steps, BOOT_SEQUENCE[step]])
-        setLoadProgress(Math.min(100, ((step + 1) / BOOT_SEQUENCE.length) * 100))
-        step += 1
+        setCompletedSteps((steps) => [...steps, BOOT_SEQUENCE[step]]);
+        setLoadProgress(
+          Math.min(100, ((step + 1) / BOOT_SEQUENCE.length) * 100),
+        );
+        step += 1;
       } else {
-        clearInterval(interval)
-        setTimeout(() => setIsLoading(false), 600)
+        clearInterval(interval);
+        setTimeout(() => setIsLoading(false), 600);
       }
-    }, 400)
+    }, 400);
 
-    return () => clearInterval(interval)
-  }, [isLoading, setIsLoading, setLoadProgress, reducedMotion])
+    return () => clearInterval(interval);
+  }, [isLoading, setIsLoading, setLoadProgress, reducedMotion]);
 
   return (
     <AnimatePresence>
@@ -47,9 +55,10 @@ export function LoadingScreen() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 1.2, ease: 'easeInOut' }}
+          transition={{ duration: reducedMotion ? 0 : 1.2, ease: "easeInOut" }}
+          data-testid="loading-screen"
           className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ background: '#050510' }}
+          style={{ background: "#050510" }}
         >
           <div className="text-center max-w-lg w-full px-8">
             {/* Title */}
@@ -63,8 +72,8 @@ export function LoadingScreen() {
                 className="text-2xl md:text-3xl font-semibold tracking-[0.22em] uppercase mb-3"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
-                  color: '#00d4ff',
-                  textShadow: '0 0 30px rgba(0, 212, 255, 0.4)',
+                  color: "#00d4ff",
+                  textShadow: "0 0 30px rgba(0, 212, 255, 0.4)",
                 }}
               >
                 Planet Research
@@ -73,7 +82,7 @@ export function LoadingScreen() {
                 className="text-[13px] tracking-[0.06em]"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
-                  color: '#7e91a6',
+                  color: "#7e91a6",
                 }}
               >
                 A field guide to the Solar System
@@ -84,15 +93,15 @@ export function LoadingScreen() {
             <div className="mb-8">
               <div
                 className="w-full h-[3px] rounded-full overflow-hidden"
-                style={{ background: 'rgba(0, 212, 255, 0.1)' }}
+                style={{ background: "rgba(0, 212, 255, 0.1)" }}
               >
                 <motion.div
                   className="h-full rounded-full"
                   style={{
-                    background: 'linear-gradient(90deg, #00d4ff, #0099ff)',
-                    boxShadow: '0 0 15px rgba(0, 212, 255, 0.5)',
+                    background: "linear-gradient(90deg, #00d4ff, #0099ff)",
+                    boxShadow: "0 0 15px rgba(0, 212, 255, 0.5)",
                   }}
-                  initial={{ width: '0%' }}
+                  initial={{ width: "0%" }}
                   animate={{ width: `${loadProgress}%` }}
                   transition={{ duration: 0.3 }}
                 />
@@ -101,7 +110,7 @@ export function LoadingScreen() {
                 className="mt-3 text-right text-xs"
                 style={{
                   fontFamily: '"JetBrains Mono", monospace',
-                  color: '#00d4ff',
+                  color: "#00d4ff",
                 }}
               >
                 {Math.round(loadProgress)}%
@@ -118,8 +127,8 @@ export function LoadingScreen() {
                   className="flex items-center gap-2 text-xs"
                   style={{ fontFamily: '"JetBrains Mono", monospace' }}
                 >
-                  <span style={{ color: '#00d4ff' }}>✓</span>
-                  <span style={{ color: '#556677' }}>{step}</span>
+                  <span style={{ color: "#00d4ff" }}>✓</span>
+                  <span style={{ color: "#556677" }}>{step}</span>
                 </motion.div>
               ))}
             </div>
@@ -132,8 +141,8 @@ export function LoadingScreen() {
                 className="mt-8 text-sm tracking-[0.08em]"
                 style={{
                   fontFamily: '"Space Grotesk", sans-serif',
-                  color: '#00d4ff',
-                  textShadow: '0 0 20px rgba(0, 212, 255, 0.6)',
+                  color: "#00d4ff",
+                  textShadow: "0 0 20px rgba(0, 212, 255, 0.6)",
                 }}
               >
                 Ready to explore
@@ -143,5 +152,5 @@ export function LoadingScreen() {
         </motion.div>
       )}
     </AnimatePresence>
-  )
+  );
 }

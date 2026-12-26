@@ -1,63 +1,66 @@
-import { useRef, useMemo } from 'react'
-import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
-import { SUN_TEXTURE } from '../data/sunTexture'
+import { useRef, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+import { SUN_TEXTURE } from "../data/sunTexture";
+import { useStore } from "../store/useStore";
 
 export function Sun() {
-  const diskRef = useRef<THREE.Sprite>(null!)
-  const coronaRef = useRef<THREE.Points>(null!)
+  const diskRef = useRef<THREE.Sprite>(null!);
+  const coronaRef = useRef<THREE.Points>(null!);
+  const reducedMotion = useStore((s) => s.reducedMotion);
 
   const sunTexture = useMemo(() => {
-    const img = new Image()
-    img.src = SUN_TEXTURE
-    img.decoding = 'async'
-    const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = 512
-    const ctx = canvas.getContext('2d')!
+    const img = new Image();
+    img.src = SUN_TEXTURE;
+    img.decoding = "async";
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 512;
+    const ctx = canvas.getContext("2d")!;
     img.onload = () => {
-      ctx.drawImage(img, 0, 0, 512, 512)
-      ctx.globalCompositeOperation = 'destination-in'
-      const g = ctx.createRadialGradient(256, 256, 150, 256, 256, 256)
-      g.addColorStop(0, 'rgba(255,255,255,1)')
-      g.addColorStop(0.62, 'rgba(255,255,255,1)')
-      g.addColorStop(0.9, 'rgba(255,255,255,0.72)')
-      g.addColorStop(1, 'rgba(255,255,255,0)')
-      ctx.fillStyle = g
-      ctx.fillRect(0, 0, 512, 512)
-      ctx.globalCompositeOperation = 'source-over'
-      texture.needsUpdate = true
-    }
-    const texture = new THREE.CanvasTexture(canvas)
-    texture.colorSpace = THREE.SRGBColorSpace
-    return texture
-  }, [])
+      ctx.drawImage(img, 0, 0, 512, 512);
+      ctx.globalCompositeOperation = "destination-in";
+      const g = ctx.createRadialGradient(256, 256, 150, 256, 256, 256);
+      g.addColorStop(0, "rgba(255,255,255,1)");
+      g.addColorStop(0.62, "rgba(255,255,255,1)");
+      g.addColorStop(0.9, "rgba(255,255,255,0.72)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.globalCompositeOperation = "source-over";
+      texture.needsUpdate = true;
+    };
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }, []);
 
   const coronaPositions = useMemo(() => {
-    const count = 2200
-    const pos = new Float32Array(count * 3)
+    const count = 2200;
+    const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const i3 = i * 3
-      const r = 6.4 + Math.random() * 1.7
-      const theta = Math.random() * Math.PI * 2
-      const phi = Math.acos(2 * Math.random() - 1)
-      pos[i3] = r * Math.sin(phi) * Math.cos(theta)
-      pos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta)
-      pos[i3 + 2] = r * Math.cos(phi)
+      const i3 = i * 3;
+      const r = 6.4 + Math.random() * 1.7;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      pos[i3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i3 + 2] = r * Math.cos(phi);
     }
-    return pos
-  }, [])
+    return pos;
+  }, []);
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime
-    const pulse = 1 + Math.sin(t * 0.9) * 0.015
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    const pulse = 1 + Math.sin(t * 0.9) * 0.015;
     if (diskRef.current) {
-      diskRef.current.scale.setScalar(10.6 * pulse)
+      diskRef.current.scale.setScalar(10.6 * pulse);
     }
     if (coronaRef.current) {
-      coronaRef.current.rotation.y = t * 0.02
-      coronaRef.current.rotation.x = t * 0.01
+      coronaRef.current.rotation.y = t * 0.02;
+      coronaRef.current.rotation.x = t * 0.01;
     }
-  })
+  });
 
   return (
     <group>
@@ -93,18 +96,8 @@ export function Sun() {
       </points>
 
       {/* Point light from Sun */}
-      <pointLight
-        color="#FDB813"
-        intensity={4}
-        distance={200}
-        decay={0.5}
-      />
-      <pointLight
-        color="#ff8800"
-        intensity={2}
-        distance={100}
-        decay={1}
-      />
+      <pointLight color="#FDB813" intensity={4} distance={200} decay={0.5} />
+      <pointLight color="#ff8800" intensity={2} distance={100} decay={1} />
     </group>
-  )
+  );
 }

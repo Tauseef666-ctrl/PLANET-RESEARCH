@@ -39,6 +39,7 @@ If this helped you explore, teach, or learn something new, consider
 ## ✨ Features
 
 ### 🪐 3D Solar System
+
 - Realistic Sun with animated glow and corona effects
 - 8 planets with authentic orbital mechanics, axial tilt, and rotation
 - Saturn's layered rings, Earth's atmosphere, and per-planet surface details
@@ -46,38 +47,48 @@ If this helped you explore, teach, or learn something new, consider
 - **Explore Moons** — dive into 3D views of 12 natural satellites from any planet
 
 ### 🔭 Exoplanet Database
-- NASA Exoplanet Archive–inspired dataset with thousands of confirmed planets
-- Advanced filtering by discovery year, method, host star, and facility
+
+- Full NASA Exoplanet Archive confirmed-planet snapshot — 6,488 rows, retrieved 26 December 2026
+- Search and filter by discovery year, method, host star, and facility
 - Sortable, paginated data table
-- CSV export and direct links to NASA Confirmed Planet pages
+- CSV export and direct links to NASA Exoplanet Archive records
 
 ### ☄️ Asteroid Explorer
-- Searchable asteroid catalog with orbital and physical data
-- Size, velocity, classification, and discovery information
+
+- 212-object NASA/JPL Small-Body Database snapshot across dwarf planets, main-belt asteroids, NEOs, Trojans, Centaurs, and TNOs
+- Searchable catalog with measured physical and orbital data, plus source links to JPL SBDB
+- Category filters, NEO/PHA callout, and size comparison from measured diameters
+- Objects without a listed diameter are labeled "Not listed in SBDB" rather than estimated
 
 ### 🌙 Moon Explorer
+
 - 12 major moons across the Solar System with scientific data
 - Surface properties, gravity, atmosphere, and mission history
 
 ### 🛰️ Satellite Snapshot
+
 - 232-object sample from five CelesTrak groups: Starlink, OneWeb, Intelsat, GEO relays, and GPS
 - Full detail cards with NORAD ID, orbit, operator, agency, purpose, launch year, inclination, and period
 - Orbit and group filters, search, 3D orbital illustration, and launch-year timeline
 - Manually refreshed snapshot — not a live feed or the full orbital catalog
 
 ### 🚀 Mission Control
+
 - Past, active, and future space missions
 - Detailed objectives, payloads, and discovery timelines
 
 ### 📊 Research Dashboard
+
 - Reviewed counts for exoplanets, moons, missions, and asteroids
 - Discovery-method breakdown, yearly milestones, and cited data sources
 
 ### 🔍 Interactive Search
+
 - Fuzzy search across every celestial object (`Ctrl/⌘ + K`)
 - Keyboard-navigable, categorized results with instant filtering
 
 ### 🎨 Graphics Quality
+
 Four profiles (Ultra / High / Medium / Low) that tune texture resolution,
 geometry tessellation, particles, and device pixel ratio.
 
@@ -85,17 +96,17 @@ geometry tessellation, particles, and device pixel ratio.
 
 ## 🛠 Tech Stack
 
-| Layer          | Technology                                              |
-| -------------- | ------------------------------------------------------- |
-| Framework      | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
-| Build Tool     | [Vite 5](https://vitejs.dev/)                           |
-| 3D Engine      | [Three.js](https://threejs.org/) · [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/) · [Drei](https://drei.pmnd.rs/) |
-| Animation      | [Framer Motion](https://www.framer.com/motion/) · [GSAP](https://gsap.com/) |
-| Styling        | [Tailwind CSS](https://tailwindcss.com/)                |
-| State          | [Zustand](https://zustand-demo.pmnd.rs/)                |
-| Charts         | [Recharts](https://recharts.org/)                       |
-| Search         | [Fuse.js](https://www.fusejs.io/)                       |
-| Deployment     | [Vercel](https://vercel.com/)                           |
+| Layer      | Technology                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Framework  | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)                                                  |
+| Build Tool | [Vite 6](https://vitejs.dev/)                                                                                                   |
+| 3D Engine  | [Three.js](https://threejs.org/) · [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/) · [Drei](https://drei.pmnd.rs/) |
+| Animation  | [Framer Motion](https://www.framer.com/motion/) · [GSAP](https://gsap.com/)                                                     |
+| Styling    | [Tailwind CSS](https://tailwindcss.com/)                                                                                        |
+| State      | [Zustand](https://zustand-demo.pmnd.rs/)                                                                                        |
+| Charts     | [Recharts](https://recharts.org/)                                                                                               |
+| Search     | [Fuse.js](https://www.fusejs.io/)                                                                                               |
+| Deployment | [Vercel](https://vercel.com/)                                                                                                   |
 
 ---
 
@@ -112,11 +123,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) — that's it. Requires Node.js ≥ 18.
+Open [http://localhost:5173](http://localhost:5173) — that's it. Requires Node.js ≥ 20.17.
 
 ### Prerequisites
 
-- **Node.js ≥ 18** (LTS recommended) — manage versions with [nvm](https://github.com/nvm-sh/nvm) (see `.nvmrc`)
+- **Node.js ≥ 20.17** (LTS recommended, see `.nvmrc`) — manage versions with [nvm](https://github.com/nvm-sh/nvm)
 - **npm** or your package manager of choice
 
 ### Installation
@@ -146,18 +157,21 @@ npm run preview    # serve the production build locally
 
 ### Available Scripts
 
-| Script                | Description                                   |
-| --------------------- | --------------------------------------------- |
-| `npm run dev`         | Start the development server                  |
-| `npm run build`       | Type-check (`tsc -b`) and bundle (`vite build`) |
-| `npm run preview`     | Preview the production build                  |
-| `npm run lint`        | Run ESLint on the codebase                    |
-| `npm run lint:fix`    | Run ESLint with autofix                       |
-| `npm test`           | Run dataset integrity tests (`node --test`)   |
-| `npm run typecheck`   | Type-check without emitting                    |
-| `npm run check`       | Full quality gate: test + typecheck + lint + build |
-| `npm run fetch:satellites` | Refresh the bundled CelesTrak satellite snapshot (manual, network required) |
-| `npm run clean`       | Remove the `dist/` output directory           |
+| Script                     | Description                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`              | Start the development server                                                   |
+| `npm run build`            | Type-check (`tsc -b`) and bundle (`vite build`)                                |
+| `npm run preview`          | Preview the production build                                                   |
+| `npm run lint`             | Run ESLint on the codebase                                                     |
+| `npm run lint:fix`         | Run ESLint with autofix                                                        |
+| `npm test`                 | Run dataset integrity tests (`node --test`)                                    |
+| `npm run typecheck`        | Type-check without emitting                                                    |
+| `npm run check`            | Full quality gate: test + typecheck + lint + build                             |
+| `npm run fetch:satellites` | Refresh the bundled CelesTrak satellite snapshot (manual, network required)    |
+| `npm run fetch:exoplanets` | Refresh the bundled NASA Exoplanet Archive snapshot (manual, network required) |
+| `npm run fetch:asteroids`  | Refresh the bundled JPL SBDB asteroid snapshot (manual, network required)      |
+| `npm run test:visual`      | Run Playwright visual and smoke tests against the production build             |
+| `npm run clean`            | Remove the `dist/` output directory                                            |
 
 ---
 
@@ -171,13 +185,20 @@ PLANET-RESEARCH/
 │   └── PULL_REQUEST_TEMPLATE.md # PR template
 ├── docs/                       # Project documentation & assets
 │   ├── assets/                 # Demo and social preview images
+│   ├── DATA_REVIEW_CHECKLIST.md # Refresh and review workflow for bundled data
 │   └── GOOD_FIRST_ISSUES.md    # Beginner contribution guide
 ├── public/                     # Static assets
 │   └── favicon.svg             # Site favicon
 ├── scripts/                    # Utility scripts
+│   ├── fetch-asteroids.mjs     # JPL SBDB asteroid snapshot fetch
+│   ├── fetch-exoplanets.mjs    # NASA Exoplanet Archive snapshot fetch
 │   └── fetch-satellites.mjs    # Satellite data fetching script
-├── tests/                      # Node built-in test runner checks
-│   └── datasets.test.mjs       # Dataset integrity tests
+├── tests/                      # Node built-in test runner & Playwright tests
+│   ├── datasets.test.mjs       # Dataset integrity tests
+│   └── visual/                 # Playwright visual regression & UI smoke suite
+│       ├── app.spec.ts         # Screenshot regression tests
+│       ├── smoke.spec.ts       # Interactive UI smoke tests
+│       └── app.spec.ts-snapshots/ # Committed desktop/mobile baselines
 ├── src/
 │   ├── assets/                 # Bundled same-origin images & textures
 │   │   ├── body/               # Planet/moon/asteroid photos (40 files)
@@ -203,6 +224,7 @@ PLANET-RESEARCH/
 │   │   ├── PlanetPanel.tsx     # Planet detail sidebar
 │   │   ├── QuickNav.tsx        # Quick navigation
 │   │   ├── ResearchSection.tsx # Research section
+│   │   ├── SafeCanvas.tsx      # WebGL error-boundary wrapper
 │   │   ├── SatellitesPage.tsx  # Satellites page
 │   │   ├── SearchPanel.tsx     # Global fuzzy search modal
 │   │   ├── SectionReveal.tsx   # Section reveal effects
@@ -221,10 +243,14 @@ PLANET-RESEARCH/
 │   │   ├── SolarSystem.tsx     # Solar system layout
 │   │   ├── Stars.tsx           # Star field
 │   │   └── Sun.tsx             # Sun (photosphere + corona)
-│   ├── data/                   # Static datasets & bundled texture modules
+│   ├── data/                   # Datasets, snapshots & bundled texture modules
+│   │   ├── asteroids.generated.json # Generated JPL SBDB asteroid snapshot
+│   │   ├── asteroids.ts        # Asteroid adapter and metadata
 │   │   ├── bodyAssets.ts       # Bundled celestial-body image map
 │   │   ├── bodyImages.ts       # Planet/moon/asteroid photo references
-│   │   ├── exoplanets.ts       # Exoplanet data
+│   │   ├── catalogStats.ts     # Derived counts and review dates
+│   │   ├── exoplanets.generated.json # Generated NASA Exoplanet Archive snapshot
+│   │   ├── exoplanets.ts       # Exoplanet adapter, metadata & helpers
 │   │   ├── missions.ts         # Mission data
 │   │   ├── moons.ts            # Moon data
 │   │   ├── moonTextureData.ts  # Moon textures (base64)
@@ -253,6 +279,7 @@ PLANET-RESEARCH/
 ├── LICENSE                     # Project license
 ├── package.json                # Project dependencies & scripts
 ├── package-lock.json           # Dependency lockfile
+├── playwright.config.ts        # Playwright visual/smoke test configuration
 ├── PRODUCT.md                  # Product documentation
 ├── postcss.config.js           # PostCSS configuration
 ├── README.md                   # Project documentation
@@ -268,12 +295,12 @@ PLANET-RESEARCH/
 
 ## 🧭 Keyboard Shortcuts
 
-| Action                | Key             |
-| --------------------- | --------------- |
-| Open global search    | `Ctrl/⌘ + K`    |
+| Action                | Key              |
+| --------------------- | ---------------- |
+| Open global search    | `Ctrl/⌘ + K`     |
 | Close / navigate back | `Esc`            |
 | Switch planet/moon    | `←` / `→` arrows |
-| Zoom in / out         | Scroll wheel    |
+| Zoom in / out         | Scroll wheel     |
 
 ---
 
@@ -307,10 +334,10 @@ API does not provide a way to set it programmatically.
 - [x] 3D solar system, moon explorer, exoplanet and asteroid catalogs, mission control, and research dashboard
 - [x] Satellite snapshot page with orbit/group filters and full detail cards (manual CelesTrak snapshot)
 - [x] Reviewed aggregate counts with sources and review dates in the Data hub
-- [ ] Expand the interactive exoplanet and asteroid catalogs beyond curated samples
-- [ ] Add automated dataset tests and visual regression checks to CI
-- [ ] Address the open dependency-audit advisories reported by CI
-- [ ] Grow community contributions — see [Good First Issues](./docs/GOOD_FIRST_ISSUES.md)
+- [x] Expand the interactive exoplanet and asteroid catalogs beyond curated samples (6,488-row NASA snapshot and 212-object JPL SBDB sample, reproducible via fetch scripts)
+- [x] Add automated dataset tests and visual regression checks to CI
+- [x] Address the open dependency-audit advisories reported by CI
+- [x] Grow community contributions — see [Good First Issues](./docs/GOOD_FIRST_ISSUES.md)
 
 ---
 
@@ -333,10 +360,14 @@ Found a vulnerability? Please report it privately — see [**SECURITY.md**](./SE
 
 ## 📚 Data Sources
 
-- **NASA** — Planetary fact sheets and mission data
-- **NASA Exoplanet Archive** — Confirmed exoplanet catalog
+- **NASA** — Planetary fact sheets and mission data (reviewed 22 December 2026)
+- **NASA Exoplanet Archive** — Confirmed exoplanet `pscomppars` snapshot (6,488 rows, retrieved 26 December 2026; refresh with `npm run fetch:exoplanets`)
+- **JPL Small-Body Database** — Asteroid catalog total of 1,604,145 objects; bundled 212-object sample (retrieved 26 December 2026; refresh with `npm run fetch:asteroids`)
 - **CelesTrak** — Satellite orbital elements for the bundled 232-object snapshot (manually refreshed with `npm run fetch:satellites`; reviewed 22 December 2026)
+- **IAU and JPL** — Confirmed moon count (456, reviewed 22 December 2026)
 - **Wikimedia Commons / NASA imagery** — Celestial-body photos, bundled locally (same-origin) with procedural fallbacks
+
+See [`docs/DATA_REVIEW_CHECKLIST.md`](./docs/DATA_REVIEW_CHECKLIST.md) before refreshing any snapshot.
 
 ---
 

@@ -46,3 +46,9 @@ coverage/
 .nyc_output/
 *.log
 logs/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/

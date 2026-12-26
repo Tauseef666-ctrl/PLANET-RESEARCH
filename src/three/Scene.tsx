@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { SafeCanvas } from '../components/SafeCanvas'
 import { OrbitControls, AdaptiveDpr, AdaptiveEvents } from '@react-three/drei'
 import { Stars } from './Stars'
 import { SolarSystem } from './SolarSystem'
@@ -12,7 +12,7 @@ export function Scene() {
   const reducedMotion = useStore((s) => s.reducedMotion)
 
   return (
-    <Canvas
+    <SafeCanvas
       camera={{ position: [0, 25, 55], fov: 50, near: 0.1, far: 1000 }}
       gl={{
         antialias: quality !== 'low',
@@ -50,6 +50,6 @@ export function Scene() {
 
       <AdaptiveDpr pixelated />
       <AdaptiveEvents />
-    </Canvas>
+    </SafeCanvas>
   )
 }
