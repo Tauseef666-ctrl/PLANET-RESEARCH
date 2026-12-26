@@ -3,9 +3,9 @@
 The first wave of starter tasks (December 2026) has been completed. They are kept below as
 reference for the kind of small, self-contained changes that fit this project.
 
-For current work, see the pinned roadmap issue
-([#7](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/7)) and issues labelled
-[`good first issue`](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/labels/good%20first%20issue).
+For current work, browse open issues labelled
+[`good first issue`](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/labels/good%20first%20issue);
+the v1.x roadmap ([#7](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/7)) is closed.
 Read [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a pull request, and run
 `npm run check` (tests + typecheck + lint + build) before pushing.
 
@@ -32,11 +32,15 @@ The previous next-wave candidates are now completed:
 - Reduced-motion coverage now includes the remaining 3D scenes, camera moves, and
   system-preference changes while the app is open.
 
-Fresh starter tasks:
+Fresh starter tasks (open issues):
 
-- Add CSV export to the asteroid explorer, matching the exoplanet export behavior.
-- Add a live-region result-count announcement to the exoplanet and asteroid filters so
-  screen-reader users hear how many objects match.
-- Add keyboard navigation and snapshot smoke coverage for the global search panel.
-- Add a compact “last refreshed” provenance link near the exoplanet and asteroid tables
-  that points to the relevant source and checklist.
+- [#13](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/13) — Add CSV export to the
+  asteroid explorer, matching the exoplanet export behavior.
+- [#14](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/14) — Add a live-region
+  result-count announcement to the exoplanet and asteroid filters so screen-reader users hear
+  how many objects match.
+- [#15](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/15) — Add keyboard navigation
+  and snapshot smoke coverage for the global search panel.
+- [#16](https://github.com/Tauseef666-ctrl/PLANET-RESEARCH/issues/16) — Add a compact
+  “last refreshed” provenance link near the exoplanet and asteroid tables that points to the
+  relevant source and checklist.
