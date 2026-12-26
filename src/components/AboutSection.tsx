@@ -1,26 +1,37 @@
-import { motion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
-import { MISSIONS } from '../data/missions'
-import { MOONS } from '../data/moons'
+import { motion } from "framer-motion";
+import { ExternalLink, Github } from "lucide-react";
+import { MISSIONS } from "../data/missions";
+import {
+  ASTEROID_SNAPSHOT_COUNT,
+  EXOPLANET_COUNT,
+  FEATURED_MOON_COUNT,
+  formatCount,
+  KNOWN_MOON_COUNT,
+  PLANETARY_REVIEW_DATE,
+  SNAPSHOT_RETRIEVED_DATE,
+} from "../data/catalogStats";
 
 const INCLUDED = [
   {
-    label: 'A working orrery',
-    detail: 'The 3D scene uses real orbital periods, so the planets are where they should be.',
+    label: "A working orrery",
+    detail:
+      "The 3D scene uses real orbital periods, so the planets are where they should be.",
   },
   {
-    label: 'Guides, not just globes',
-    detail: 'Eight planets and twelve moons, each with the numbers and the story behind them.',
+    label: "Guides, not just globes",
+    detail:
+      "Eight planets and twelve moons, each with the numbers and the story behind them.",
   },
   {
     label: `${MISSIONS.length} missions`,
-    detail: 'Past, active, and upcoming spacecraft, with their current status and next milestone.',
+    detail:
+      "Past, active, and upcoming spacecraft, with their current status and next milestone.",
   },
   {
-    label: 'A living catalogue',
-    detail: '6,488 confirmed exoplanets, 456 known moons, and the small bodies in between.',
+    label: "A living catalogue",
+    detail: `${formatCount(EXOPLANET_COUNT)} confirmed exoplanets in the NASA snapshot, ${ASTEROID_SNAPSHOT_COUNT} asteroids in the JPL sample, and ${formatCount(KNOWN_MOON_COUNT)} known moons.`,
   },
-]
+];
 
 export function AboutSection() {
   return (
@@ -30,7 +41,7 @@ export function AboutSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at 62% 44%, rgba(5, 5, 16, 0.93) 0%, rgba(5, 5, 16, 0.74) 48%, rgba(5, 5, 16, 0) 78%)',
+            "radial-gradient(ellipse at 62% 44%, rgba(5, 5, 16, 0.93) 0%, rgba(5, 5, 16, 0.74) 48%, rgba(5, 5, 16, 0) 78%)",
         }}
       />
       <motion.div
@@ -42,25 +53,30 @@ export function AboutSection() {
         <div>
           <h2
             className="text-3xl font-semibold tracking-tight md:text-4xl"
-            style={{ fontFamily: '"Space Grotesk", sans-serif', color: '#e8f0f8' }}
+            style={{
+              fontFamily: '"Space Grotesk", sans-serif',
+              color: "#e8f0f8",
+            }}
           >
-            About the <span style={{ color: '#00d4ff' }}>project</span>
+            About the <span style={{ color: "#00d4ff" }}>project</span>
           </h2>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a9b8c8]">
-            Planet Research is an independent field guide to the Solar System. It started as a 3D
-            orrery and grew into a place to read about the worlds, moons, and missions behind the view.
+            Planet Research is an independent field guide to the Solar System.
+            It started as a 3D orrery and grew into a place to read about the
+            worlds, moons, and missions behind the view.
           </p>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8ea1b5]">
-            Everything here is curated by hand and checked against NASA, ESA, JAXA, and IAU
-            sources. Counts are snapshots, not a live feed — when a number changes, it gets updated
-            deliberately, with the date noted.
+            Everything here is curated by hand and checked against NASA, ESA,
+            JAXA, and IAU sources. Counts are snapshots, not a live feed — when
+            a number changes, it gets updated deliberately, with the date noted.
           </p>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8ea1b5]">
-            No dashboards that pretend to sync. No invented statistics. Just the Solar System,
-            as accurately as a small independent project can manage.
+            No dashboards that pretend to sync. No invented statistics. Just the
+            Solar System, as accurately as a small independent project can
+            manage.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -95,17 +111,23 @@ export function AboutSection() {
           <dl className="mt-4 divide-y divide-white/[0.06] border-y border-white/[0.06]">
             {INCLUDED.map((item) => (
               <div key={item.label} className="py-3.5">
-                <dt className="text-[13px] font-medium text-[#dceaf5]">{item.label}</dt>
-                <dd className="mt-1 text-[11.5px] leading-relaxed text-[#7e91a6]">{item.detail}</dd>
+                <dt className="text-[13px] font-medium text-[#dceaf5]">
+                  {item.label}
+                </dt>
+                <dd className="mt-1 text-[11.5px] leading-relaxed text-[#7e91a6]">
+                  {item.detail}
+                </dd>
               </div>
             ))}
           </dl>
           <p className="mt-4 text-[10.5px] leading-relaxed text-[#6f8499]">
-            Moon counts reflect {MOONS.length} featured moons and the totals confirmed by the IAU
-            and JPL as of 22 December 2026.
+            Moon counts reflect {FEATURED_MOON_COUNT} featured moons and the{" "}
+            {formatCount(KNOWN_MOON_COUNT)} moons confirmed by the IAU and JPL
+            as of {PLANETARY_REVIEW_DATE}. Exoplanet and asteroid snapshots
+            retrieved {SNAPSHOT_RETRIEVED_DATE}.
           </p>
         </div>
       </motion.div>
     </section>
-  )
+  );
 }

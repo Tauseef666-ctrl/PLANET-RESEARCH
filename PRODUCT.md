@@ -35,7 +35,7 @@ One real-time 3D Solar System that doubles as the navigation into curated planet
 
 **Confirmed capabilities**
 
-- 3D Solar System with 8 planets and the Sun, click-to-zoom globes, 12 moons with 3D globes, 22 asteroid/dwarf-planet entries, 15 featured exoplanets, 22 missions, and 232 satellites.
+- 3D Solar System with 8 planets and the Sun, click-to-zoom globes, 12 moons with 3D globes, 22 missions, a 232-object satellite snapshot, a 212-object asteroid snapshot from JPL SBDB, and the full 6,488-row NASA Exoplanet Archive confirmed-planet snapshot.
 - Global fuzzy search, planet comparison, sortable/paginated exoplanet table, CSV export, and outbound links to NASA records.
 - Graphics-quality profiles, sound toggle, reduced-motion and high-contrast toggles, and keyboard shortcuts.
 - Bundled NASA/Wikimedia imagery with graceful fallbacks when a texture is missing or WebGL is unavailable.
@@ -43,8 +43,9 @@ One real-time 3D Solar System that doubles as the navigation into curated planet
 **Constraints and known gaps**
 
 - Client-only and static-hosted: no backend, authentication, or live data fetching at runtime.
-- The bundled catalogs are curated samples. Aggregate counts shown in the Data hub (6,488 confirmed exoplanets, 456 known moons, 1.6M known asteroids, 22 tracked missions) are cited from NASA, JPL, and IAU sources; the interactive exoplanet and asteroid catalogs remain deliberately small selections. Never fill gaps with invented records, and label every count with its source and review date.
-- The exoplanet catalog is a 15-object hand-written sample, not the full NASA Exoplanet Archive. The asteroid catalog is 22 curated entries, not a survey.
+- The bundled catalogs are reviewed snapshots. Aggregate counts shown in the Data hub (6,488 confirmed exoplanets retrieved 26 December 2026, 456 known moons reviewed 22 December 2026, 1,604,145 asteroids reported by JPL SBDB at snapshot time, 22 tracked missions) are cited from NASA, JPL, and IAU sources. Never fill gaps with invented records, and label every count with its source and review date.
+- The exoplanet catalog is a 6,488-row snapshot of NASA Exoplanet Archive `pscomppars`; the asteroid catalog is a 212-object sample from a JPL SBDB catalog of more than 1.6 million objects, not a survey. Both refresh manually via scripts in `scripts/`.
+- A visual-regression and smoke test suite runs in CI against the production build.
 - Do not fabricate research papers, "sync" status, GitHub integration, testimonials, or user metrics. Only the public repository link is real.
 - Performance must hold on mobile and on lower graphics profiles.
 
@@ -59,8 +60,8 @@ One real-time 3D Solar System that doubles as the navigation into curated planet
 ## Evidence on Hand
 
 - 40 celestial-body photos in `src/assets/body/` and 12 moon textures in `src/assets/moon/`, sourced from NASA/Wikimedia.
-- Planet data in `src/data/planets.ts`, moons in `src/data/moons.ts`, missions in `src/data/missions.ts`, exoplanet sample in `src/data/exoplanets.ts`, satellites in `src/data/satellites.generated.json`.
-- Derivation and source notes are in `README.md` ("Data Sources") and `scripts/fetch-satellites.mjs` (CelesTrak GP).
+- Planet data in `src/data/planets.ts`, moons in `src/data/moons.ts`, missions in `src/data/missions.ts`, exoplanets in `src/data/exoplanets.generated.json` (adapter `src/data/exoplanets.ts`), asteroids in `src/data/asteroids.generated.json` (adapter `src/data/asteroids.ts`), satellites in `src/data/satellites.generated.json`.
+- Derivation and source notes are in `README.md` ("Data Sources"), `scripts/fetch-satellites.mjs` (CelesTrak GP), `scripts/fetch-exoplanets.mjs` (NASA Exoplanet Archive TAP), and `scripts/fetch-asteroids.mjs` (JPL SBDB Query API).
 - There are no testimonials, press mentions, publication list, usage metrics, or research partnerships on hand. Future work must not imply they exist.
 
 ## Product Principles

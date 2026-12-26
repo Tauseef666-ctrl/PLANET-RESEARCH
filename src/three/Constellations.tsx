@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef, useMemo } from 'react'
-import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+import { useStore } from "../store/useStore";
 
 const CONSTELLATIONS = [
   {
-    name: 'Orion',
+    name: "Orion",
     stars: [
       { x: -8, y: 12, z: -30 },
       { x: -6, y: 10, z: -30 },
@@ -15,10 +16,17 @@ const CONSTELLATIONS = [
       { x: -6, y: 3, z: -30 },
       { x: -4, y: 3, z: -30 },
     ],
-    lines: [[0,1],[1,2],[3,4],[3,5],[5,6],[5,7]],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [3, 4],
+      [3, 5],
+      [5, 6],
+      [5, 7],
+    ],
   },
   {
-    name: 'Ursa Major',
+    name: "Ursa Major",
     stars: [
       { x: 15, y: 10, z: -35 },
       { x: 18, y: 11, z: -35 },
@@ -28,10 +36,18 @@ const CONSTELLATIONS = [
       { x: 17, y: 5, z: -35 },
       { x: 14, y: 7, z: -35 },
     ],
-    lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+      [5, 6],
+      [6, 3],
+    ],
   },
   {
-    name: 'Cassiopeia',
+    name: "Cassiopeia",
     stars: [
       { x: -15, y: 18, z: -40 },
       { x: -12, y: 15, z: -40 },
@@ -39,40 +55,61 @@ const CONSTELLATIONS = [
       { x: -6, y: 15, z: -40 },
       { x: -3, y: 18, z: -40 },
     ],
-    lines: [[0,1],[1,2],[2,3],[3,4]],
+    lines: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ],
   },
-]
+];
 
-function ConstellationLine({ start, end }: { start: THREE.Vector3; end: THREE.Vector3 }) {
+function ConstellationLine({
+  start,
+  end,
+}: {
+  start: THREE.Vector3;
+  end: THREE.Vector3;
+}) {
   const lineObj = useMemo(() => {
-    const geo = new THREE.BufferGeometry().setFromPoints([start, end])
-    const mat = new THREE.LineBasicMaterial({ color: '#00d4ff', transparent: true, opacity: 0.3 })
-    return new THREE.Line(geo, mat)
-  }, [start, end])
-  return <primitive object={lineObj} />
+    const geo = new THREE.BufferGeometry().setFromPoints([start, end]);
+    const mat = new THREE.LineBasicMaterial({
+      color: "#00d4ff",
+      transparent: true,
+      opacity: 0.3,
+    });
+    return new THREE.Line(geo, mat);
+  }, [start, end]);
+  return <primitive object={lineObj} />;
 }
 
 export function ConstellationMode() {
-  const [active, setActive] = useState(false)
-  const groupRef = useRef<THREE.Group>(null!)
+  const [active, setActive] = useState(false);
+  const groupRef = useRef<THREE.Group>(null!);
+  const reducedMotion = useStore((s) => s.reducedMotion);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'c' && !e.metaKey && !e.ctrlKey && document.activeElement === document.body) {
-        setActive((v) => !v)
+      if (
+        e.key === "c" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        document.activeElement === document.body
+      ) {
+        setActive((v) => !v);
       }
-    }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [])
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
 
   useFrame((state) => {
-    if (groupRef.current && active) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.01
+    if (!reducedMotion && groupRef.current && active) {
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.01;
     }
-  })
+  });
 
-  if (!active) return null
+  if (!active) return null;
 
   return (
     <group ref={groupRef}>
@@ -81,7 +118,9 @@ export function ConstellationMode() {
           {c.lines.map(([a, b], i) => (
             <ConstellationLine
               key={i}
-              start={new THREE.Vector3(c.stars[a].x, c.stars[a].y, c.stars[a].z)}
+              start={
+                new THREE.Vector3(c.stars[a].x, c.stars[a].y, c.stars[a].z)
+              }
               end={new THREE.Vector3(c.stars[b].x, c.stars[b].y, c.stars[b].z)}
             />
           ))}
@@ -94,5 +133,5 @@ export function ConstellationMode() {
         </group>
       ))}
     </group>
-  )
+  );
 }

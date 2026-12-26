@@ -11,14 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dataset integrity tests using Node's built-in test runner, wired into the quality gate and CI (#3)
 - Reduced-motion support across the UI and 3D scene, initialized from the system preference (#4)
+- Full NASA Exoplanet Archive `pscomppars` snapshot (6,488 confirmed planets, retrieved 26 December 2026), search, year/method/facility filters, sorting, pagination, and CSV export
+- JPL Small-Body Database asteroid snapshot (212 objects sampled from 1,604,145 catalog objects, retrieved 26 December 2026) with category filters, NEO/PHA callout, measured-diameter comparisons, and SBDB links
+- Reproducible `fetch:exoplanets` and `fetch:asteroids` scripts plus `docs/DATA_REVIEW_CHECKLIST.md`
+- Playwright visual regression and UI smoke tests wired into CI
+- Centralized catalog counts and review dates in `src/data/catalogStats.ts` (including IAU/JPL moon count and source dates)
 
 ### Changed
 
 - Refreshed README project structure, quickstart, roadmap, and contributor assets (#2)
+- Upgraded Vite to 6.4.6, `@vitejs/plugin-react` to 4.7, ESLint 9.39, and `typescript-eslint` 8.77; raised the Node.js floor to 20.17
+- Derived Data hub chart, discovery-method breakdown, and page counts from bundled snapshot data instead of hardcoded values
+- Synced the reduced-motion state with OS preference changes unless the visitor saved an explicit setting
 
 ### Fixed
 
 - Made the planet quick navigation, satellite filters, and search controls easier to identify and use with a keyboard (#6)
+- Restored the CI dependency-audit job with `npm audit --audit-level=high` and cleared all reported advisories
+- Guarded remaining 3D animations, camera lerps, and controls when reduced motion is enabled
+- Wrapped React Three Fiber canvases in an error boundary so a failed WebGL context degrades gracefully instead of crashing the app
+- Updated the README project tree for the generated catalog snapshots, refresh scripts, and Playwright test suite
 
 ## [1.0.0] - 2026-12-23
 

@@ -24,7 +24,19 @@ Read [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a pull request, and ru
 
 ## Good candidates for the next wave
 
-- Add dataset integrity tests for the planet, moon, and exoplanet datasets, following the
-  pattern in `tests/datasets.test.mjs`.
-- Add a short data-review checklist under `docs/` for the manual CelesTrak refresh.
-- Extend reduced-motion coverage to any remaining animations added in future components.
+The previous next-wave candidates are now completed:
+
+- Dataset integrity tests for planets, moons, missions, exoplanets, asteroids, and
+  satellites live in `tests/datasets.test.mjs`.
+- The manual refresh workflow is documented in `docs/DATA_REVIEW_CHECKLIST.md`.
+- Reduced-motion coverage now includes the remaining 3D scenes, camera moves, and
+  system-preference changes while the app is open.
+
+Fresh starter tasks:
+
+- Add CSV export to the asteroid explorer, matching the exoplanet export behavior.
+- Add a live-region result-count announcement to the exoplanet and asteroid filters so
+  screen-reader users hear how many objects match.
+- Add keyboard navigation and snapshot smoke coverage for the global search panel.
+- Add a compact “last refreshed” provenance link near the exoplanet and asteroid tables
+  that points to the relevant source and checklist.
